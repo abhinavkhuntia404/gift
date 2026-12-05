@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'Christmas Card for Rhiannon — From Abhinav',
@@ -96,13 +95,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Capriola&family=Englebert&family=Spline+Sans+Mono:wght@700&display=swap"
           rel="stylesheet"
         />
-        <Script
-          src="https://cdn.tailwindcss.com?plugins=forms,container-queries"
-          strategy="beforeInteractive"
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries" />
+        <script
+          id="tailwind-config"
+          dangerouslySetInnerHTML={{ __html: tailwindConfigScript }}
         />
-        <Script id="tailwind-config" strategy="beforeInteractive">
-          {tailwindConfigScript}
-        </Script>
       </head>
       <body className="bg-surface text-on-surface font-body min-h-screen antialiased">
         {children}
