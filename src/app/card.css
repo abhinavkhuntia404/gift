@@ -1,0 +1,305 @@
+﻿    /* Subtle paper grain & crayon border feel */
+    .paper-dots {
+      background-image: radial-gradient(#D9CEBC 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .paper-dots-festive {
+      background-image:
+        radial-gradient(#C92020 1.5px, transparent 1.5px),
+        radial-gradient(#1B7A34 1.5px, transparent 1.5px),
+        radial-gradient(#FFD43B 1.5px, transparent 1.5px);
+      background-size: 48px 48px, 64px 64px, 56px 56px;
+      background-position: 0 0, 24px 18px, 12px 34px;
+    }
+
+    /* 1. Global Snowfall Variants */
+    @keyframes snowFallStraight {
+      0% { transform: translateY(-102px) translateX(0px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translateY(1105px) translateX(18px) rotate(260deg); opacity: 0; }
+    }
+
+    @keyframes snowFallDrift {
+      0% { transform: translateY(-102px) translateX(0px) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      50% { transform: translateY(491px) translateX(42px) rotate(180deg); opacity: 0.9; }
+      88% { opacity: 0.8; }
+      100% { transform: translateY(1105px) translateX(-16px) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes snowFallClose {
+      0% { transform: translateY(-122px) translateX(-10px) rotate(0deg) scale(1); opacity: 0; }
+      12% { opacity: 0.65; }
+      88% { opacity: 0.6; }
+      100% { transform: translateY(1126px) translateX(48px) rotate(180deg) scale(1.1); opacity: 0; }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -24px;
+      pointer-events: none;
+      z-index: 40;
+      animation: snowFallStraight linear infinite;
+    }
+
+    .snowflake-drift {
+      animation-name: snowFallDrift;
+    }
+
+    .snowflake-close {
+      animation-name: snowFallClose;
+      z-index: 45;
+    }
+
+    /* 2. Santa Periodic Flyby */
+    @keyframes santaFlyAcross {
+      0% { transform: translateX(-340px) translateY(0px) rotate(-2deg); opacity: 0; }
+      8% { opacity: 1; }
+      25% { transform: translateX(22vw) translateY(-10px) rotate(1deg); }
+      50% { transform: translateX(52vw) translateY(6px) rotate(-1deg); }
+      75% { transform: translateX(78vw) translateY(-8px) rotate(2deg); opacity: 1; }
+      100% { transform: translateX(calc(100vw + 360px)) translateY(0px) rotate(-2deg); opacity: 0; }
+    }
+
+    .santa-fly-active {
+      animation: santaFlyAcross 8.5s linear forwards;
+    }
+
+    @keyframes santaArmWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+
+    .santa-arm-wave {
+      transform-origin: 54px 36px;
+      animation: santaArmWave 0.6s ease-in-out infinite;
+    }
+
+    /* 3. Landing Page Staggered Entrances */
+    @keyframes snowmanSlideIn {
+      0% { opacity: 0; transform: translateX(-48px) rotate(-8deg); }
+      70% { opacity: 1; transform: translateX(4px) rotate(2deg); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+    }
+
+    @keyframes treeGrowUp {
+      0% { opacity: 0; transform: scaleY(0.15) translateY(36px); transform-origin: bottom center; }
+      75% { opacity: 1; transform: scaleY(1.04) translateY(-2px); transform-origin: bottom center; }
+      100% { opacity: 1; transform: scaleY(1) translateY(0); transform-origin: bottom center; }
+    }
+
+    @keyframes starPopIn {
+      0% { opacity: 0; transform: scale(0) rotate(-35deg); }
+      70% { opacity: 1; transform: scale(1.18) rotate(8deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes headingBounceIn {
+      0% { opacity: 0; transform: translateY(-16px) scale(0.94); }
+      65% { opacity: 1; transform: translateY(4px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes countdownPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes buttonAttentionWobble {
+      0%, 82%, 100% { transform: rotate(-1deg) scale(1); }
+      86% { transform: rotate(-2.5deg) scale(1.02); }
+      90% { transform: rotate(2deg) scale(1.02); }
+      94% { transform: rotate(-1.5deg) scale(1.01); }
+    }
+
+    .enter-snowman { animation: snowmanSlideIn 650ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+    .enter-tree { animation: treeGrowUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }
+    .enter-star { animation: starPopIn 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 360ms both; }
+    .enter-heading { animation: headingBounceIn 600ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both; }
+    .enter-countdown { animation: countdownPop 550ms cubic-bezier(0.22, 1, 0.36, 1) 580ms both; }
+    .btn-attention { animation: buttonAttentionWobble 4.2s ease-in-out 1.2s infinite; }
+
+    /* 4. Button Interactions & Star Particles */
+    .playful-btn {
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+    }
+
+    .playful-btn:hover {
+      transform: translateY(-2px) rotate(1.5deg);
+    }
+
+    .playful-btn:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    @keyframes starParticleBurst {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx, 20px), var(--ty, -24px)) scale(1.15) rotate(140deg); }
+    }
+
+    .star-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: starParticleBurst 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 5. Locked Modal Paper Unfold & Padlock Pop */
+    @keyframes paperUnfold {
+      0% { opacity: 0; transform: scaleY(0.25) scaleX(0.92) rotate(-2deg); transform-origin: top center; }
+      70% { opacity: 1; transform: scaleY(1.03) scaleX(1.01) rotate(-0.5deg); transform-origin: top center; }
+      100% { opacity: 1; transform: scaleY(1) scaleX(1) rotate(-1deg); transform-origin: top center; }
+    }
+
+    .paper-unfold {
+      animation: paperUnfold 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes padlockBounce {
+      0% { transform: scale(0.4) rotate(-15deg); opacity: 0; }
+      65% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(6deg); opacity: 1; }
+    }
+
+    .padlock-pop {
+      animation: padlockBounce 500ms cubic-bezier(0.34, 1.56, 0.64, 1) 120ms both;
+    }
+
+    /* 7. Card Reveal Craft Unfold, Staggered Lines, Music Notes, Handwriting */
+    @keyframes cardCraftUnfold {
+      0% { opacity: 0; transform: translateY(24px) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-enter {
+      animation: cardCraftUnfold 550ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes lineRevealUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal-line-1 { animation: lineRevealUp 480ms ease-out 200ms both; }
+    .reveal-line-2 { animation: lineRevealUp 480ms ease-out 450ms both; }
+    .reveal-line-3 { animation: lineRevealUp 480ms ease-out 700ms both; }
+    .reveal-line-4 { animation: lineRevealUp 480ms ease-out 950ms both; }
+
+    @keyframes handwriteReveal {
+      0% { clip-path: inset(0 100% 0 0); opacity: 0.2; }
+      100% { clip-path: inset(0 0 0 0); opacity: 1; }
+    }
+
+    .handwrite-sig {
+      animation: handwriteReveal 1.2s ease-out 1.15s both;
+    }
+
+    @keyframes floatNote {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); opacity: 1; }
+      50% { transform: translateY(-9px) rotate(8deg); opacity: 1; }
+    }
+
+    .music-note-1 { animation: floatNote 2.4s ease-in-out infinite; }
+    .music-note-2 { animation: floatNote 2.8s ease-in-out 0.6s infinite; }
+
+    /* 8. Santa Sleigh Reveal Animation */
+    @keyframes sleighEnterLeft {
+      0% { opacity: 0; transform: translateX(-140px) rotate(-4deg); }
+      75% { opacity: 1; transform: translateX(8px) rotate(1deg); }
+      100% { opacity: 1; transform: translateX(0) rotate(0deg); }
+    }
+
+    .sleigh-enter-center {
+      animation: sleighEnterLeft 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 9. Gift Box Gentle Bounce & Lid Open */
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1deg); }
+    }
+
+    .gift-bounce {
+      animation: giftBounce 2.8s ease-in-out infinite;
+    }
+
+    /* 10. Ending Twinkle & Waving Snowman */
+    @keyframes twinkleStar {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.22) rotate(10deg); opacity: 1; }
+    }
+
+    .star-twinkle {
+      animation: twinkleStar 2.2s ease-in-out infinite;
+    }
+
+    @keyframes snowmanWaveArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-28deg); }
+    }
+
+    .snowman-wave-arm {
+      transform-origin: 42px 46px;
+      animation: snowmanWaveArm 1.1s ease-in-out infinite;
+    }
+
+    /* Sticker wobble on gentle hover/idle */
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+
+    .sticker-bob {
+      animation: gentleBob 3.2s ease-in-out infinite;
+    }
+
+    /* Confetti piece */
+    @keyframes confettiDrop {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(1024px) rotate(720deg) scale(0.8); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      z-index: 50;
+      pointer-events: none;
+      animation: confettiDrop 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Playful shake animation when locked button is clicked */
+    @keyframes btnShake {
+      0%, 100% { transform: translateX(0) rotate(-1deg); }
+      20% { transform: translateX(-8px) rotate(-3deg); }
+      40% { transform: translateX(8px) rotate(2deg); }
+      60% { transform: translateX(-6px) rotate(-2deg); }
+      80% { transform: translateX(6px) rotate(1deg); }
+    }
+
+    .btn-shake {
+      animation: btnShake 380ms ease-in-out;
+    }
+
+    /* Pause nonessential animations when browser tab is inactive */
+    body.tab-paused .snowflake,
+    body.tab-paused .sticker-bob,
+    body.tab-paused .gift-bounce,
+    body.tab-paused .star-twinkle,
+    body.tab-paused .snowman-wave-arm,
+    body.tab-paused .music-note-1,
+    body.tab-paused .music-note-2,
+    body.tab-paused .btn-attention,
+    body.tab-paused .santa-fly-active {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
