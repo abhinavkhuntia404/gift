@@ -356,21 +356,74 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
       btnReplay.addEventListener('click', showInvitation);
     }
 
-    // 8. Santa Identity Reveal
-    const btnRevealSanta = document.getElementById('btn-reveal-santa');
+    // 8. Santa Identity Reveal (snow builds a snowman + dramatic pause + chaotic confetti)
+    const btnRevealSanta = document.getElementById('btn-reveal-santa') as HTMLButtonElement | null;
+    const btnRevealSantaLabel = document.getElementById('btn-reveal-santa-label');
+    const santaSilhouette = document.getElementById('santa-silhouette');
+    const revealSnowmanStage = document.getElementById('reveal-snowman-stage');
     const santaPrompt = document.getElementById('santa-prompt');
     const santaRevealed = document.getElementById('santa-revealed');
     const wishesSection = document.getElementById('wishes-section');
+
+    function spawnSnowBurst(anchorEl: HTMLElement | null) {
+      if (!starBurstLayer || prefersReduced || !anchorEl) return;
+      const rect = anchorEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const puffColors = ['#FFFFFF', '#D0EBFF', '#FFFFFF', '#E7F5FF'];
+      for (let p = 0; p < 18; p++) {
+        const puff = document.createElement('div');
+        puff.className = 'snow-burst-particle';
+        const angle = (Math.PI * 2 * p) / 18;
+        const dist = 36 + Math.random() * 64;
+        puff.style.left = cx + 'px';
+        puff.style.top = cy + 'px';
+        puff.style.setProperty('--sx', Math.round(Math.cos(angle) * dist) + 'px');
+        puff.style.setProperty('--sy', Math.round(Math.sin(angle) * dist - 20) + 'px');
+        puff.style.animationDelay = (p % 3) * 70 + 'ms';
+        const sz = 10 + (p % 3) * 4;
+        puff.innerHTML =
+          p % 2 === 0
+            ? '<svg width="' +
+              sz +
+              '" height="' +
+              sz +
+              '" viewBox="0 0 16 16" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"><line x1="8" y1="1" x2="8" y2="15"/><line x1="1" y1="8" x2="15" y2="8"/><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>'
+            : '<svg width="' +
+              sz +
+              '" height="' +
+              sz +
+              '" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="' +
+              puffColors[p % puffColors.length] +
+              '" stroke="#26211D" stroke-width="1.8"/></svg>';
+        starBurstLayer.appendChild(puff);
+        setTimeout(() => {
+          if (puff && puff.parentNode) puff.parentNode.removeChild(puff);
+        }, 1150);
+      }
+    }
+
     const handleRevealSanta = () => {
-      if (santaPrompt && santaRevealed) {
+      if (!btnRevealSanta || !santaPrompt || !santaRevealed) return;
+      btnRevealSanta.disabled = true;
+      if (btnRevealSantaLabel) btnRevealSantaLabel.textContent = 'WAIT FOR IT... 🥁';
+      if (santaSilhouette) santaSilhouette.classList.add('hidden');
+      if (revealSnowmanStage) {
+        revealSnowmanStage.classList.remove('hidden');
+        revealSnowmanStage.classList.add('flex');
+      }
+      spawnSnowBurst(revealSnowmanStage || btnRevealSanta);
+      const pauseMs = prefersReduced ? 0 : 1400;
+      setTimeout(() => {
         santaPrompt.classList.add('hidden');
         santaRevealed.classList.remove('hidden');
         santaRevealed.classList.add('flex', 'card-enter');
-      }
-      if (wishesSection) {
-        wishesSection.classList.remove('hidden');
-        wishesSection.classList.add('flex', 'card-enter');
-      }
+        triggerConfetti();
+        if (wishesSection) {
+          wishesSection.classList.remove('hidden');
+          wishesSection.classList.add('flex', 'card-enter');
+        }
+      }, pauseMs);
     };
     if (btnRevealSanta) {
       btnRevealSanta.addEventListener('click', handleRevealSanta);
