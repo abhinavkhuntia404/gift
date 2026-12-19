@@ -19,11 +19,12 @@ export interface UnlockStatus {
  * Computes unlock status strictly from the server clock in Asia/Kolkata.
  */
 export function getServerUnlockStatus(nowMs: number = Date.now()): UnlockStatus {
-  const remainingMs = Math.max(0, CHRISTMAS_UNLOCK_TIMESTAMP_MS - nowMs);
+  const forceUnlock = process.env.DEMO_FORCE_UNLOCK === 'true';
+  const remainingMs = forceUnlock ? 0 : Math.max(0, CHRISTMAS_UNLOCK_TIMESTAMP_MS - nowMs);
   return {
-    unlocked: nowMs >= CHRISTMAS_UNLOCK_TIMESTAMP_MS,
+    unlocked: forceUnlock || nowMs >= CHRISTMAS_UNLOCK_TIMESTAMP_MS,
     serverNowMs: nowMs,
-    unlockAtMs: CHRISTMAS_UNLOCK_TIMESTAMP_MS,
+    unlockAtMs: forceUnlock ? nowMs : CHRISTMAS_UNLOCK_TIMESTAMP_MS,
     unlockAtIso: CHRISTMAS_UNLOCK_ISO_IST,
     timezone: 'Asia/Kolkata',
     remainingMs,
