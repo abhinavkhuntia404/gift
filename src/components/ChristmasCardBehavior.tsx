@@ -620,6 +620,181 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
       }
     });
 
+    // 12. Interactive Gift Box Opening & Book Reveal
+    const btnOpenGift = document.getElementById('btn-open-gift');
+    const mainGiftSvg = document.getElementById('main-gift-svg');
+    const giftClosedView = document.getElementById('gift-closed-view');
+    const giftRevealPanel = document.getElementById('gift-reveal-panel');
+    const bookRevealStage = document.getElementById('book-reveal-stage');
+    const btnOneLastThing = document.getElementById('btn-one-last-thing');
+    const oneLastThingNote = document.getElementById('one-last-thing-note');
+    const btnRewrapGift = document.getElementById('btn-rewrap-gift');
+    let giftAnimating = false;
+
+    const handleOpenGift = () => {
+      if (!mainGiftSvg || !giftClosedView || !giftRevealPanel || giftAnimating) return;
+      giftAnimating = true;
+      mainGiftSvg.classList.remove('gift-bounce');
+
+      if (prefersReduced) {
+        giftClosedView.classList.add('hidden');
+        giftRevealPanel.classList.remove('hidden');
+        giftRevealPanel.classList.add('flex');
+        giftAnimating = false;
+        return;
+      }
+
+      mainGiftSvg.classList.add('gift-opening');
+      setTimeout(() => {
+        triggerConfetti();
+      }, 580);
+      setTimeout(() => {
+        giftClosedView.classList.add('hidden');
+        giftRevealPanel.classList.remove('hidden');
+        giftRevealPanel.classList.add('flex', 'card-enter');
+        if (bookRevealStage && bookRevealStage.scrollIntoView) {
+          bookRevealStage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        giftAnimating = false;
+      }, 1250);
+    };
+
+    if (btnOpenGift && mainGiftSvg && giftClosedView && giftRevealPanel) {
+      btnOpenGift.addEventListener('click', handleOpenGift);
+    }
+
+    const handleOneLastThing = () => {
+      if (!btnOneLastThing || !oneLastThingNote) return;
+      const isShown = btnOneLastThing.getAttribute('aria-expanded') === 'true';
+      btnOneLastThing.setAttribute('aria-expanded', isShown ? 'false' : 'true');
+      if (isShown) {
+        oneLastThingNote.classList.add('hidden');
+        oneLastThingNote.classList.remove('card-enter');
+      } else {
+        oneLastThingNote.classList.remove('hidden');
+        oneLastThingNote.classList.add('card-enter');
+      }
+    };
+
+    if (btnOneLastThing && oneLastThingNote) {
+      btnOneLastThing.addEventListener('click', handleOneLastThing);
+    }
+
+    const handleRewrapGift = () => {
+      if (!mainGiftSvg || !giftClosedView || !giftRevealPanel) return;
+      giftRevealPanel.classList.add('hidden');
+      giftRevealPanel.classList.remove('flex', 'card-enter');
+      if (oneLastThingNote && btnOneLastThing) {
+        oneLastThingNote.classList.add('hidden');
+        oneLastThingNote.classList.remove('card-enter');
+        btnOneLastThing.setAttribute('aria-expanded', 'false');
+      }
+      mainGiftSvg.classList.remove('gift-opening');
+      mainGiftSvg.classList.add('gift-bounce');
+      giftClosedView.classList.remove('hidden');
+      giftAnimating = false;
+    };
+
+    if (btnRewrapGift && mainGiftSvg && giftClosedView && giftRevealPanel) {
+      btnRewrapGift.addEventListener('click', handleRewrapGift);
+    }
+
+    // 13. Occasional Floating Stars, Sealed Envelope, 2027 Star & Hidden Stickers
+    if (snowLayer && !prefersReduced && !snowLayer.querySelector('.floating-star')) {
+      for (let fs = 0; fs < 5; fs++) {
+        const fStar = document.createElement('div');
+        fStar.className = 'floating-star';
+        fStar.style.left = 10 + fs * 19 + '%';
+        fStar.style.width = 14 + (fs % 2) * 4 + 'px';
+        fStar.style.height = 14 + (fs % 2) * 4 + 'px';
+        fStar.style.animationDuration = 15 + fs * 2.5 + 's';
+        fStar.style.animationDelay = -(fs * 3.2) + 's';
+        fStar.innerHTML =
+          '<svg viewBox="0 0 24 24" fill="#FFD43B" stroke="#26211D" stroke-width="1.8"><path d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17 L6 21.5 L8 14 L2 9.5 L9.5 9 Z"/></svg>';
+        snowLayer.appendChild(fStar);
+      }
+    }
+
+    const btnOpenEnvelope = document.getElementById('btn-open-envelope');
+    const envelopeSvg = document.getElementById('envelope-svg');
+    const envelopeLetter = document.getElementById('envelope-letter');
+    const envelopeCta = document.getElementById('envelope-cta');
+
+    const handleOpenEnvelope = () => {
+      if (!btnOpenEnvelope || !envelopeSvg || !envelopeLetter) return;
+      const isOpen = btnOpenEnvelope.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        btnOpenEnvelope.setAttribute('aria-expanded', 'false');
+        envelopeSvg.classList.remove('envelope-opened');
+        envelopeLetter.classList.add('hidden');
+        envelopeLetter.classList.remove('flex', 'card-enter');
+        if (envelopeCta) envelopeCta.textContent = 'SEALED FOR RHIANNON — TAP TO OPEN ✉️';
+      } else {
+        btnOpenEnvelope.setAttribute('aria-expanded', 'true');
+        envelopeSvg.classList.add('envelope-opened');
+        envelopeLetter.classList.remove('hidden');
+        envelopeLetter.classList.add('flex', 'card-enter');
+        if (envelopeCta) envelopeCta.textContent = 'OPENED! (TAP TO FOLD BACK) 💌';
+      }
+    };
+
+    if (btnOpenEnvelope && envelopeSvg && envelopeLetter) {
+      btnOpenEnvelope.addEventListener('click', handleOpenEnvelope);
+    }
+
+    const btnStar2027 = document.getElementById('btn-star-2027');
+    const star2027Wish = document.getElementById('star-2027-wish');
+
+    const handleStar2027 = () => {
+      if (!btnStar2027 || !star2027Wish) return;
+      const expanded = btnStar2027.getAttribute('aria-expanded') === 'true';
+      btnStar2027.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) {
+        star2027Wish.classList.add('hidden');
+        star2027Wish.classList.remove('card-enter');
+      } else {
+        star2027Wish.classList.remove('hidden');
+        star2027Wish.classList.add('card-enter');
+      }
+    };
+
+    if (btnStar2027 && star2027Wish) {
+      btnStar2027.addEventListener('click', handleStar2027);
+    }
+
+    const hiddenStickers = Array.from(document.querySelectorAll('.hidden-sticker'));
+    const stickerCountEl = document.getElementById('sticker-count');
+    const foundStickerIds: Record<string, boolean> = {};
+    const stickerHandlers: Array<{ el: Element; handler: () => void }> = [];
+
+    hiddenStickers.forEach((sticker) => {
+      const handler = () => {
+        const sid = sticker.getAttribute('data-sticker-id');
+        const msg = sticker.getAttribute('data-sticker-msg') || 'Found!';
+        if (sid && !foundStickerIds[sid]) {
+          foundStickerIds[sid] = true;
+          if (stickerCountEl) {
+            stickerCountEl.textContent = String(Object.keys(foundStickerIds).length);
+          }
+        }
+        if (!prefersReduced) {
+          sticker.classList.remove('sticker-found-pop');
+          void (sticker as HTMLElement).offsetWidth;
+          sticker.classList.add('sticker-found-pop');
+        }
+        const toast = sticker.nextElementSibling;
+        if (toast && toast.classList.contains('sticker-toast')) {
+          toast.textContent = msg;
+          toast.classList.remove('hidden');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 1800);
+        }
+      };
+      sticker.addEventListener('click', handler);
+      stickerHandlers.push({ el: sticker, handler });
+    });
+
     // 10. Ending Section — Final Santa Flyby when scrolled into view
     const endingSection = document.getElementById('ending-section');
     let endingFlyTriggered = false;
@@ -650,6 +825,14 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
       if (btnDismissEarly) btnDismissEarly.removeEventListener('click', hideEarlyLockModal);
       if (btnReplay) btnReplay.removeEventListener('click', showInvitation);
       if (btnRevealSanta) btnRevealSanta.removeEventListener('click', handleRevealSanta);
+      if (btnOpenGift) btnOpenGift.removeEventListener('click', handleOpenGift);
+      if (btnOneLastThing) btnOneLastThing.removeEventListener('click', handleOneLastThing);
+      if (btnRewrapGift) btnRewrapGift.removeEventListener('click', handleRewrapGift);
+      if (btnOpenEnvelope) btnOpenEnvelope.removeEventListener('click', handleOpenEnvelope);
+      if (btnStar2027) btnStar2027.removeEventListener('click', handleStar2027);
+      stickerHandlers.forEach(({ el, handler }) => {
+        el.removeEventListener('click', handler);
+      });
     };
   }, [initialUnlockStatus]);
 
