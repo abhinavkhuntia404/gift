@@ -81,7 +81,7 @@ export const CARD_MARKUP = `
   </div>
 
   <!-- =========================================================
-       SCREEN ONE â€” THE INVITATION
+       SCREEN ONE — THE INVITATION
        ========================================================= -->
   <main id="screen-invitation" class="min-h-[1024px] w-full max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col items-center justify-between gap-gutter-xl relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -123,7 +123,7 @@ export const CARD_MARKUP = `
       <div class="flex flex-col md:flex-row items-center justify-center gap-gutter-md sm:gap-gutter-lg w-full">
         <div class="flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm max-w-lg enter-heading">
           <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance">
-            HEY RHIANNON!!! ðŸŽ„
+            HEY RHIANNON!!! 🎄
           </h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
             I made you a thing. It took approximately 47 brain cells.
@@ -191,7 +191,7 @@ export const CARD_MARKUP = `
         <!-- Christmas Day Announcement -->
         <div id="christmas-announcement" class="flex flex-col items-center gap-gutter-xs py-gutter-sm">
           <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-secondary">
-            IT&#39;S FINALLY CHRISTMAS DAY! ðŸŽ„âœ¨
+            IT&#39;S FINALLY CHRISTMAS DAY! 🎄✨
           </span>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
             Padlock officially melted. Santa says you may open your present now!
@@ -213,7 +213,7 @@ export const CARD_MARKUP = `
       <div class="flex flex-col items-center justify-center gap-gutter-md w-full pt-gutter-xs">
         <!-- COMPONENT: button-primary -->
         <button id="btn-open-card" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="playful-btn btn-attention w-full sm:w-auto bg-secondary text-on-secondary font-label px-4 sm:px-6 py-3.5 rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] active:shadow-[2px_2px_0px_#26211D] cursor-pointer -rotate-1">
-          <span id="btn-open-card-label" data-design-text-token="label-sm" class="text-label-sm">IT&#39;S CHRISTMAS! OPEN YOUR CARD ðŸŽ„</span>
+          <span id="btn-open-card-label" data-design-text-token="label-sm" class="text-label-sm">IT&#39;S CHRISTMAS! OPEN YOUR CARD 🎄</span>
         </button>
       </div>
 
@@ -228,7 +228,7 @@ export const CARD_MARKUP = `
   </main>
 
   <!-- =========================================================
-       EARLY ACCESS ATTEMPT â€” FULL-SCREEN PLAYFUL POP-UP
+       EARLY ACCESS ATTEMPT — FULL-SCREEN PLAYFUL POP-UP
        ========================================================= -->
   <div id="early-lock-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 p-gutter-md sm:p-gutter-lg items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="early-lock-title">
     <article id="early-lock-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full max-w-lg bg-pink-paper text-on-pink-paper rounded-xl border-4 border-on-surface shadow-[10px_10px_0px_#26211D] p-gutter-lg sm:p-gutter-xl flex flex-col items-center text-center gap-gutter-md relative -rotate-1 paper-unfold">
@@ -280,7 +280,7 @@ export const CARD_MARKUP = `
 
       <!-- Exact Locked Message -->
       <h2 id="early-lock-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
-        SERIOUSLY? I KNEW IT. ðŸ˜­
+        SERIOUSLY? I KNEW IT. 😭
       </h2>
       <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-pink-paper">
         Couldn&#39;t even wait for Christmas, could you?
@@ -298,7 +298,7 @@ export const CARD_MARKUP = `
 
 
   <!-- =========================================================
-       SCREEN TWO â€” THE CHRISTMAS CARD
+       SCREEN TWO — THE CHRISTMAS CARD
        ========================================================= -->
   <main id="screen-card" class="hidden min-h-[1024px] w-full max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex-col items-center gap-gutter-lg relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
@@ -309,7 +309,7 @@ export const CARD_MARKUP = `
           <span data-design-text-token="label-sm" class="font-label text-label-sm">Handmade Edition</span>
         </div>
         <div id="sticker-counter-badge" class="inline-flex items-center gap-1 bg-pink-paper text-on-pink-paper px-3 py-1 rounded-full border-2 border-on-surface rotate-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">Stickers: <span id="sticker-count">0</span>/3 â­</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Stickers: <span id="sticker-count">0</span>/3 ⭐</span>
         </div>
       </div>
 
@@ -333,7 +333,7 @@ export const CARD_MARKUP = `
       <!-- Card Header: DEAR RHIANNON + MERRY CHRISTMAS!!! -->
       <header class="flex flex-col items-center text-center gap-gutter-md pt-gutter-sm relative">
         <div class="inline-flex items-center bg-sunshine text-on-sunshine px-4 py-1.5 rounded-full border-2 border-on-surface shadow-[3px_3px_0px_#26211D] -rotate-2">
-          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">DEAR RHIANNON ðŸŒ»</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">DEAR RHIANNON 🌻</span>
         </div>
 
         <!-- Crayon-style Multi-colour Heading -->
@@ -393,7 +393,7 @@ export const CARD_MARKUP = `
            ===================================================== -->
       <section id="sealed-envelope-section" class="relative bg-surface rounded-lg border-2 border-dashed border-on-surface p-gutter-md sm:p-gutter-lg flex flex-col items-center text-center gap-gutter-sm rotate-1">
         <!-- Hidden Clickable Sticker #1 (Tiny Candy Cane Sticker) -->
-        <button type="button" class="hidden-sticker absolute -top-4 -left-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] -rotate-12 cursor-pointer hover:scale-110 transition-transform" data-sticker-id="1" data-sticker-msg="Sweet! ðŸ¬" aria-label="Secret candy cane sticker">
+        <button type="button" class="hidden-sticker absolute -top-4 -left-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] -rotate-12 cursor-pointer hover:scale-110 transition-transform" data-sticker-id="1" data-sticker-msg="Sweet! 🍬" aria-label="Secret candy cane sticker">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#26211D" stroke-width="2" stroke-linecap="round">
             <path d="M8 9 C8 4, 16 4, 16 9 L16 20" stroke="#C92020" stroke-width="3.5"></path>
           </svg>
@@ -413,7 +413,7 @@ export const CARD_MARKUP = `
             <path d="M120 75 L122 80 L127 80.5 L123 84 L124 89 L120 86.5 L116 89 L117 84 L113 80.5 L118 80 Z" fill="#FFD43B"></path>
           </svg>
           <span id="envelope-cta" data-design-text-token="label-md" class="font-label text-label-md bg-sunshine text-on-sunshine px-3.5 py-1 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D]">
-            SEALED FOR RHIANNON â€” TAP TO OPEN âœ‰ï¸
+            SEALED FOR RHIANNON — TAP TO OPEN ✉️
           </span>
         </button>
 
@@ -475,13 +475,13 @@ export const CARD_MARKUP = `
               <div class="flex flex-col gap-gutter-md max-w-prose reveal-line-2">
                 <p data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">
                   Dear Rhiannon,<br>
-                  Merry Christmas! ðŸŽ„
+                  Merry Christmas! 🎄
                 </p>
                 <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-pink-paper leading-relaxed">
                   Hope you have a wonderful Christmas and an amazing year ahead. May all your dreams come true, your violin stay in tune, and your days be filled with good music and great memories.
                 </p>
                 <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-pink-paper leading-relaxed">
-                  Keep being awesome, and don&#39;t forget to take a break from being productive sometimes. ðŸ˜­
+                  Keep being awesome, and don&#39;t forget to take a break from being productive sometimes. 😭
                 </p>
                 <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-pink-paper leading-relaxed">
                   Have a lovely Christmas!
@@ -490,8 +490,8 @@ export const CARD_MARKUP = `
 
               <!-- Violin Doodle with Floating Musical Notes -->
               <div class="flex flex-col items-center shrink-0 self-center relative px-gutter-sm" aria-hidden="true">
-                <span class="font-display text-headline-md text-primary music-note-1 -mb-2 -ml-10">â™ª</span>
-                <span class="font-display text-headline-sm text-on-pink-paper music-note-2 -mb-3 ml-12">â™«</span>
+                <span class="font-display text-headline-md text-primary music-note-1 -mb-2 -ml-10">♪</span>
+                <span class="font-display text-headline-sm text-on-pink-paper music-note-2 -mb-3 ml-12">♫</span>
                 <svg class="w-20 h-28 rotate-6" viewBox="0 0 80 110" fill="none">
                   <!-- Violin Scroll & Neck -->
                   <circle cx="40" cy="12" r="5" fill="#7A6F66" stroke="#26211D" stroke-width="2.5"></circle>
@@ -544,7 +544,7 @@ export const CARD_MARKUP = `
            ===================================================== -->
       <section id="scrapbook-section" class="relative bg-surface text-on-surface rounded-lg border-2 border-dashed border-on-surface p-gutter-lg sm:p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
         <!-- Hidden Clickable Sticker #2 (Tiny Gingerbread Cookie) -->
-        <button type="button" class="hidden-sticker absolute -top-4 -right-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] rotate-12 cursor-pointer hover:scale-110 transition-transform" data-sticker-id="2" data-sticker-msg="Crunch! ðŸª" aria-label="Secret gingerbread cookie sticker">
+        <button type="button" class="hidden-sticker absolute -top-4 -right-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] rotate-12 cursor-pointer hover:scale-110 transition-transform" data-sticker-id="2" data-sticker-msg="Crunch! 🍪" aria-label="Secret gingerbread cookie sticker">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#A47148" stroke="#26211D" stroke-width="1.8" stroke-linejoin="round">
             <circle cx="12" cy="7" r="4"></circle>
             <path d="M7 12 L17 12 L15 21 L12 17 L9 21 Z"></path>
@@ -553,7 +553,7 @@ export const CARD_MARKUP = `
         <span class="sticker-toast hidden absolute -top-10 right-2 bg-secondary text-on-secondary font-label text-label-sm px-2.5 py-0.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] z-20"></span>
 
         <div class="inline-flex items-center bg-sky-paper text-on-sky-paper px-3.5 py-1 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] -rotate-1">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">CHRISTMAS SCRAPBOOK âœ‚ï¸</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">CHRISTMAS SCRAPBOOK ✂️</span>
         </div>
 
         <!-- 3 Small Handmade Paper-Cutout Scraps -->
@@ -597,12 +597,12 @@ export const CARD_MARKUP = `
             <svg class="w-7 h-7 text-primary" viewBox="0 0 24 24" fill="currentColor" stroke="#26211D" stroke-width="2" aria-hidden="true">
               <path d="M12 2 L14.5 9 L22 9.5 L16 14 L18 21.5 L12 17 L6 21.5 L8 14 L2 9.5 L9.5 9 Z"></path>
             </svg>
-            <span data-design-text-token="label-md" class="font-label text-label-md">TAP THE 2027 WISH STAR âœ¨</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">TAP THE 2027 WISH STAR ✨</span>
           </button>
 
           <div id="star-2027-wish" class="hidden bg-sky-paper text-on-sky-paper rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] p-gutter-md max-w-md w-full rotate-1">
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-sky-paper">
-              A little wish for 2027: may your year be full of bold adventures, peaceful mornings, and music that makes you smile every single day! ðŸŒŸ
+              A little wish for 2027: may your year be full of bold adventures, peaceful mornings, and music that makes you smile every single day! 🌟
             </p>
           </div>
         </div>
@@ -661,11 +661,11 @@ export const CARD_MARKUP = `
                 <rect x="35" y="25" width="26" height="5" rx="2.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></rect>
               </g>
             </svg>
-            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-primary">Snow is building a snowman... â›„</span>
+            <span data-design-text-token="label-sm" class="font-headline text-label-sm text-primary">Snow is building a snowman... ⛄</span>
           </div>
 
           <button id="btn-reveal-santa" type="button" class="playful-btn bg-primary text-on-primary font-label px-5 py-2.5 rounded-full border-2 border-on-surface shadow-[3px_3px_0px_#26211D] cursor-pointer mt-gutter-xs">
-            <span id="btn-reveal-santa-label" data-design-text-token="label-md" class="text-label-md">REVEAL SANTA ðŸŽ</span>
+            <span id="btn-reveal-santa-label" data-design-text-token="label-md" class="text-label-md">REVEAL SANTA 🎁</span>
           </button>
         </div>
 
@@ -713,10 +713,10 @@ export const CARD_MARKUP = `
           </div>
 
           <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
-            FUCK, IT&#39;S ME. ðŸ˜­ðŸŽ…
+            FUCK, IT&#39;S ME. 😭🎅
           </h3>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-mint-paper">
-            Well... Santa is currently busy. ðŸ˜­
+            Well... Santa is currently busy. 😭
           </p>
         </div>
       </section>
@@ -730,13 +730,13 @@ export const CARD_MARKUP = `
         </div>
 
         <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-primary">
-          YOU GET THREE WISHES! ðŸŽ
+          YOU GET THREE WISHES! 🎁
         </h3>
         <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface max-w-prose">
           Ask for whatever you want. I&#39;ll try my best to make them happen.
         </p>
         <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface max-w-prose">
-          Terms and conditions: Santa is a college student, not a billionaire. ðŸ˜‚
+          Terms and conditions: Santa is a college student, not a billionaire. 😂
         </p>
 
         <!-- Three Interactive Gift Boxes -->
@@ -756,11 +756,11 @@ export const CARD_MARKUP = `
             <div class="wish-form hidden flex-col gap-gutter-xs w-full">
               <input type="text" placeholder="Type wish #1..." class="wish-input w-full rounded-md border-2 border-on-surface bg-surface text-on-surface px-3 py-1.5 font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-primary">
               <button type="button" class="wish-submit playful-btn bg-primary text-on-primary font-label px-3 py-1.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] cursor-pointer">
-                <span data-design-text-token="label-sm" class="text-label-sm">SEND TO SANTA ðŸŽ…</span>
+                <span data-design-text-token="label-sm" class="text-label-sm">SEND TO SANTA 🎅</span>
               </button>
             </div>
             <div class="wish-sent hidden flex-col items-center gap-1">
-              <span data-design-text-token="label-md" class="font-headline text-label-md text-secondary">Sent to North Pole! âœ¨</span>
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-secondary">Sent to North Pole! ✨</span>
               <p class="wish-echo font-body text-body-sm text-on-pink-paper italic"></p>
             </div>
           </div>
@@ -780,11 +780,11 @@ export const CARD_MARKUP = `
             <div class="wish-form hidden flex-col gap-gutter-xs w-full">
               <input type="text" placeholder="Type wish #2..." class="wish-input w-full rounded-md border-2 border-on-surface bg-surface text-on-surface px-3 py-1.5 font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-primary">
               <button type="button" class="wish-submit playful-btn bg-primary text-on-primary font-label px-3 py-1.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] cursor-pointer">
-                <span data-design-text-token="label-sm" class="text-label-sm">SEND TO SANTA ðŸŽ…</span>
+                <span data-design-text-token="label-sm" class="text-label-sm">SEND TO SANTA 🎅</span>
               </button>
             </div>
             <div class="wish-sent hidden flex-col items-center gap-1">
-              <span data-design-text-token="label-md" class="font-headline text-label-md text-secondary">Sent to North Pole! âœ¨</span>
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-secondary">Sent to North Pole! ✨</span>
               <p class="wish-echo font-body text-body-sm text-on-sky-paper italic"></p>
             </div>
           </div>
@@ -804,11 +804,11 @@ export const CARD_MARKUP = `
             <div class="wish-form hidden flex-col gap-gutter-xs w-full">
               <input type="text" placeholder="Type wish #3..." class="wish-input w-full rounded-md border-2 border-on-surface bg-surface text-on-surface px-3 py-1.5 font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-primary">
               <button type="button" class="wish-submit playful-btn bg-primary text-on-primary font-label px-3 py-1.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] cursor-pointer">
-                <span data-design-text-token="label-sm" class="text-label-sm">SEND TO SANTA ðŸŽ…</span>
+                <span data-design-text-token="label-sm" class="text-label-sm">SEND TO SANTA 🎅</span>
               </button>
             </div>
             <div class="wish-sent hidden flex-col items-center gap-1">
-              <span data-design-text-token="label-md" class="font-headline text-label-md text-secondary">Sent to North Pole! âœ¨</span>
+              <span data-design-text-token="label-md" class="font-headline text-label-md text-secondary">Sent to North Pole! ✨</span>
               <p class="wish-echo font-body text-body-sm text-on-mint-paper italic"></p>
             </div>
           </div>
@@ -824,7 +824,7 @@ export const CARD_MARKUP = `
         <div aria-hidden="true" class="hidden sm:block absolute -top-3 right-10 w-20 h-5 bg-sunshine border-2 border-on-surface rotate-3 rounded-sm"></div>
 
         <!-- Hidden Clickable Sticker #3 (Tiny Jingle Bell) -->
-        <button type="button" class="hidden-sticker absolute -bottom-4 -right-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] -rotate-12 cursor-pointer hover:scale-110 transition-transform z-10" data-sticker-id="3" data-sticker-msg="Jingle! ðŸ””" aria-label="Secret jingle bell sticker">
+        <button type="button" class="hidden-sticker absolute -bottom-4 -right-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] -rotate-12 cursor-pointer hover:scale-110 transition-transform z-10" data-sticker-id="3" data-sticker-msg="Jingle! 🔔" aria-label="Secret jingle bell sticker">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FFD43B" stroke="#26211D" stroke-width="2" stroke-linejoin="round">
             <path d="M12 4 C8 4, 6 8, 6 13 L4 17 H20 L18 13 C18 8, 16 4, 12 4 Z"></path>
             <circle cx="12" cy="19" r="2" fill="#C92020"></circle>
@@ -902,7 +902,7 @@ export const CARD_MARKUP = `
         <!-- DEDICATED BOOK GIFT REVEAL (shown after opening) -->
         <div id="gift-reveal-panel" class="hidden flex-col items-center gap-gutter-lg w-full pt-gutter-xs">
           <div class="inline-flex items-center gap-gutter-xs bg-sunshine text-on-sunshine px-5 py-1.5 rounded-full border-2 border-on-surface shadow-[3px_3px_0px_#26211D] -rotate-2">
-            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">YOUR CHRISTMAS PRESENT! ðŸŽ</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm">YOUR CHRISTMAS PRESENT! 🎁</span>
           </div>
 
           <!-- REALISTIC ILLUSTRATED PHYSICAL BOOK (Centerpiece) -->
@@ -971,7 +971,7 @@ export const CARD_MARKUP = `
             </div>
 
             <button id="btn-rewrap-gift" type="button" class="playful-btn bg-surface text-on-surface font-label px-4 py-1.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] cursor-pointer mt-gutter-xs">
-              <span data-design-text-token="label-sm" class="text-label-sm">Wrap Gift Again ðŸŽ</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Wrap Gift Again 🎁</span>
             </button>
           </div>
         </div>
