@@ -123,7 +123,7 @@ export const CARD_MARKUP = `
       <div class="flex flex-col md:flex-row items-center justify-center gap-gutter-md sm:gap-gutter-lg w-full">
         <div class="flex flex-col items-center md:items-start text-center md:text-left gap-gutter-sm max-w-lg enter-heading">
           <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-primary text-balance">
-            HEY RHIANNON!!! 🌻🎄
+            HEY RHIANNON!!! 🌻
           </h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
             I made you a thing. It took approximately 47 brain cells.
