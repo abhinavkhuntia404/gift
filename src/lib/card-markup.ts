@@ -1,17 +1,46 @@
-export const CARD_MARKUP = `
-
+﻿export const CARD_MARKUP = `
   <!-- Gentle Falling Snow Layer -->
   <div id="snow-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
 
-  <!-- Hand-Drawn Forming Snow Bank Along Bottom Edge -->
-  <div id="snow-bank" aria-hidden="true" class="fixed bottom-0 left-0 right-0 pointer-events-none z-30 overflow-hidden snow-bank-rise">
-    <svg class="w-full h-8 sm:h-10 block" viewBox="0 0 1200 48" preserveAspectRatio="none" fill="none">
-      <path d="M0 48 L0 26 Q90 8 180 24 Q270 36 360 18 Q450 4 540 22 Q630 34 720 16 Q810 4 900 22 Q990 36 1080 18 Q1140 8 1200 24 L1200 48 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-      <circle cx="140" cy="34" r="2.5" fill="#D0EBFF"></circle>
-      <circle cx="420" cy="30" r="3" fill="#D0EBFF"></circle>
-      <circle cx="760" cy="32" r="2.5" fill="#D0EBFF"></circle>
-      <circle cx="1030" cy="34" r="3" fill="#D0EBFF"></circle>
-    </svg>
+
+
+
+  <!-- Compact Floating Vintage Vinyl Music Player -->
+  <div id="vinyl-player" class="vinyl-floating-wrap" data-playing="true">
+    <div class="vinyl-stage">
+      <div class="vinyl-notes" aria-hidden="true">
+        <span class="v-note v-note-1">♪</span>
+        <span class="v-note v-note-2">♫</span>
+        <span class="v-note v-note-3">♪</span>
+      </div>
+      <button id="btn-vinyl-toggle" type="button" class="vinyl-btn" aria-pressed="true" aria-label="Pause Christmas music">
+        <svg class="vinyl-disc" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#1C1917"></circle>
+          <circle cx="50" cy="50" r="43" stroke="#36302B" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="38" stroke="#2B2622" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="33" stroke="#36302B" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="28" stroke="#2B2622" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="23" stroke="#36302B" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="19" fill="#7A1C24"></circle>
+          <circle cx="50" cy="50" r="16" fill="#FAF3DF" stroke="#C5A059" stroke-width="1.4"></circle>
+          <circle cx="50" cy="50" r="12.5" stroke="#C5A059" stroke-width="0.6" stroke-dasharray="2 2"></circle>
+          <path d="M50 39.5 L51.4 43.2 L55.3 43.5 L52.3 45.9 L53.2 49.7 L50 47.6 L46.8 49.7 L47.7 45.9 L44.7 43.5 L48.6 43.2 Z" fill="#C5A059"></path>
+          <circle cx="50" cy="50" r="2.5" fill="#1C1917" stroke="#5C4638" stroke-width="0.7"></circle>
+        </svg>
+        <span class="vinyl-indicator" aria-hidden="true">
+          <span class="vinyl-indicator-badge">
+            <svg class="vinyl-icon-play" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+              <path d="M3.5 2.2 L10 6 L3.5 9.8 Z"></path>
+            </svg>
+            <svg class="vinyl-icon-pause" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+              <rect x="3" y="2.5" width="2.2" height="7" rx="0.6"></rect>
+              <rect x="6.8" y="2.5" width="2.2" height="7" rx="0.6"></rect>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+    <span class="vinyl-caption">A little Christmas music</span>
   </div>
 
   <!-- Confetti Burst Layer -->
@@ -215,8 +244,8 @@ export const CARD_MARKUP = `
         <button id="btn-open-card" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="playful-btn btn-attention w-full sm:w-auto bg-secondary text-on-secondary font-label px-4 sm:px-6 py-3.5 rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] active:shadow-[2px_2px_0px_#26211D] cursor-pointer -rotate-1">
           <span id="btn-open-card-label" data-design-text-token="label-sm" class="text-label-sm">IT&#39;S CHRISTMAS! OPEN YOUR CARD 🎄</span>
         </button>
-      </div>
 
+      </div>
     </section>
 
     <!-- Footer -->
@@ -1071,4 +1100,98 @@ export const CARD_MARKUP = `
 
     </article>
   </main>
+
+
+  <!-- Grounded Bottom Snow Formation with Gingerbread Houses, Gingerbread Man & Christmas Trees (No Scrolling) -->
+  <div id="snow-bank" aria-hidden="true" class="relative w-full pointer-events-none z-20 overflow-hidden mt-gutter-sm">
+    <svg class="w-full h-24 sm:h-32 block" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" fill="none">
+      <!-- Back Snow Hill -->
+      <path d="M0 120 L0 86 Q160 60 320 82 Q480 98 640 76 Q820 56 980 82 Q1100 96 1200 78 L1200 120 Z" fill="#D0EBFF" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+
+      <!-- Gingerbread House #1 (Left) -->
+      <g transform="translate(150, 26)">
+        <!-- Chimney & Smoke -->
+        <rect x="44" y="4" width="10" height="16" fill="#C92020" stroke="#26211D" stroke-width="2"></rect>
+        <circle cx="51" cy="-2" r="3.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.2" opacity="0.85"></circle>
+        <!-- House Body -->
+        <rect x="10" y="24" width="52" height="36" rx="2" fill="#B5653B" stroke="#26211D" stroke-width="2.2"></rect>
+        <!-- Roof + White Icing -->
+        <path d="M4 26 L36 4 L68 26 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+        <path d="M4 26 Q12 31 20 26 Q28 31 36 26 Q44 31 52 26 Q60 31 68 26" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path>
+        <!-- Door & Glowing Window -->
+        <path d="M22 60 L22 44 Q28 38 34 44 L34 60 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2"></path>
+        <rect x="42" y="38" width="12" height="12" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+        <line x1="48" y1="38" x2="48" y2="50" stroke="#26211D" stroke-width="1.5"></line>
+        <line x1="42" y1="44" x2="54" y2="44" stroke="#26211D" stroke-width="1.5"></line>
+        <!-- Peppermint Candy on Roof -->
+        <circle cx="36" cy="15" r="4" fill="#FFD6E0" stroke="#26211D" stroke-width="1.5"></circle>
+      </g>
+
+      <!-- Cute Gingerbread Man -->
+      <g transform="translate(242, 46)">
+        <circle cx="16" cy="11" r="7.5" fill="#B5653B" stroke="#26211D" stroke-width="2"></circle>
+        <path d="M8 22 C8 17, 24 17, 24 22 L22 36 L18 36 L16 29 L14 36 L10 36 Z" fill="#B5653B" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M4 22 L10 20 M22 20 L28 22" stroke="#B5653B" stroke-width="4.5" stroke-linecap="round"></path>
+        <path d="M4 22 L10 20 M22 20 L28 22" stroke="#26211D" stroke-width="1.8" stroke-linecap="round"></path>
+        <circle cx="13.5" cy="10" r="1.2" fill="#FFFFFF"></circle>
+        <circle cx="18.5" cy="10" r="1.2" fill="#FFFFFF"></circle>
+        <path d="M13 13.5 Q16 16 19 13.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+        <circle cx="16" cy="23" r="1.5" fill="#C92020"></circle>
+        <circle cx="16" cy="27.5" r="1.5" fill="#FFD43B"></circle>
+      </g>
+
+      <!-- Small Christmas Tree #1 -->
+      <g transform="translate(302, 26)">
+        <rect x="19" y="48" width="8" height="12" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M23 10 L10 32 L36 31 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M23 24 L5 49 L41 48 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M23 2 L25 7 L30 7.5 L26 10.5 L27 15 L23 12.5 L19 15 L20 10.5 L16 7.5 L21 7 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.4"></path>
+        <circle cx="20" cy="25" r="2.2" fill="#C92020"></circle>
+        <circle cx="28" cy="39" r="2.2" fill="#FFD43B"></circle>
+        <circle cx="16" cy="41" r="2.2" fill="#FFD6E0"></circle>
+      </g>
+
+      <!-- Little Snowman (Center-Left) -->
+      <g transform="translate(520, 44)">
+        <circle cx="16" cy="30" r="11" fill="#FFFFFF" stroke="#26211D" stroke-width="2"></circle>
+        <circle cx="16" cy="14" r="7.5" fill="#FFFFFF" stroke="#26211D" stroke-width="2"></circle>
+        <circle cx="13.5" cy="12" r="1.2" fill="#26211D"></circle>
+        <circle cx="18.5" cy="12" r="1.2" fill="#26211D"></circle>
+        <path d="M16 14 L22 15.5 L16 17 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.2"></path>
+        <path d="M10 20 Q16 23 22 20" stroke="#C92020" stroke-width="3" stroke-linecap="round"></path>
+      </g>
+
+      <!-- Small Christmas Tree #2 (Center-Right) -->
+      <g transform="translate(740, 28)">
+        <rect x="17" y="46" width="8" height="12" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M21 10 L9 31 L33 30 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M21 22 L4 47 L38 46 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M21 2 L23 7 L28 7.5 L24 10.5 L25 15 L21 12.5 L17 15 L18 10.5 L14 7.5 L19 7 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.4"></path>
+        <circle cx="24" cy="24" r="2.2" fill="#FFD43B"></circle>
+        <circle cx="15" cy="39" r="2.2" fill="#C92020"></circle>
+        <circle cx="27" cy="40" r="2.2" fill="#D0EBFF"></circle>
+      </g>
+
+      <!-- Gingerbread Cottage #2 (Right) -->
+      <g transform="translate(815, 32)">
+        <rect x="38" y="4" width="9" height="14" fill="#1B7A34" stroke="#26211D" stroke-width="2"></rect>
+        <rect x="8" y="22" width="46" height="32" rx="2" fill="#B5653B" stroke="#26211D" stroke-width="2.2"></rect>
+        <path d="M2 24 L31 4 L60 24 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+        <path d="M2 24 Q9 29 16 24 Q23 29 31 24 Q38 29 46 24 Q53 29 60 24" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"></path>
+        <rect x="16" y="34" width="11" height="11" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M34 54 L34 39 Q40 34 46 39 L46 54 Z" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></path>
+      </g>
+
+      <!-- Candy Cane in Snow -->
+      <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#C92020" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"></path>
+
+      <!-- Front Rolling Snow Formation (Anchored at Bottom) -->
+      <path d="M0 120 L0 88 Q90 70 180 86 Q270 98 360 80 Q450 68 540 84 Q630 96 720 80 Q810 68 900 84 Q990 98 1080 82 Q1140 74 1200 86 L1200 120 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+      <circle cx="140" cy="102" r="2.5" fill="#D0EBFF"></circle>
+      <circle cx="420" cy="98" r="3" fill="#D0EBFF"></circle>
+      <circle cx="760" cy="100" r="2.5" fill="#D0EBFF"></circle>
+      <circle cx="1030" cy="102" r="3" fill="#D0EBFF"></circle>
+    </svg>
+  </div>
 `;

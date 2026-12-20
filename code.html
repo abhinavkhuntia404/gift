@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Christmas Card for Rhiannon — From Abhinav</title>
@@ -101,7 +101,7 @@ globalThis.tailwind.config = {
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;family=Englebert&amp;family=Spline+Sans+Mono:wght@700&amp;display=swap" rel="stylesheet">
-  <style data-stitch-css-vh="8e00f870b87f15e4===
+  <style data-stitch-css-vh="927ad8cb01e8de1d===
     /* Subtle paper grain &amp; crayon border feel */
     .paper-dots {
       background-image: radial-gradient(#D9CEBC 1px, transparent 1px);
@@ -551,6 +551,216 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     body.tab-paused .santa-fly-active,
     body.tab-paused .snow-bank-rise,
     body.tab-paused .floating-star {
+      animation-play-state: paused !important;
+    }
+
+
+    /* 14. Compact Floating Vintage Vinyl Music Player */
+    .vinyl-floating-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 14px;
+      z-index: 42;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .vinyl-floating-wrap {
+        bottom: 24px;
+        right: 24px;
+      }
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .vinyl-stage {
+        width: 98px;
+        height: 98px;
+      }
+    }
+
+    .vinyl-notes {
+      position: absolute;
+      top: -54px;
+      bottom: 48px;
+      left: -12px;
+      right: -12px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .vinyl-notes {
+      opacity: 1;
+    }
+
+    .v-note {
+      position: absolute;
+      bottom: 0;
+      color: #7A1C24;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 1px 0 rgba(255, 249, 232, 0.9);
+    }
+
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .v-note-1 {
+      left: 18%;
+      font-size: 18px;
+      animation: vinylNoteRiseA 2.6s ease-out infinite;
+    }
+
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .v-note-2 {
+      left: 48%;
+      font-size: 22px;
+      color: #B89242;
+      animation: vinylNoteRiseB 3s ease-out 0.85s infinite;
+    }
+
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .v-note-3 {
+      left: 74%;
+      font-size: 16px;
+      color: #5C4638;
+      animation: vinylNoteRiseC 2.4s ease-out 1.6s infinite;
+    }
+
+    @keyframes vinylNoteRiseA {
+      0% { opacity: 0; transform: translate(0, 8px) rotate(-10deg) scale(0.75); }
+      20% { opacity: 0.95; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(-12px, -44px) rotate(12deg) scale(1.1); }
+    }
+
+    @keyframes vinylNoteRiseB {
+      0% { opacity: 0; transform: translate(0, 10px) rotate(8deg) scale(0.75); }
+      22% { opacity: 1; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(8px, -54px) rotate(-12deg) scale(1.15); }
+    }
+
+    @keyframes vinylNoteRiseC {
+      0% { opacity: 0; transform: translate(0, 8px) rotate(-6deg) scale(0.75); }
+      22% { opacity: 0.9; }
+      75% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(12px, -38px) rotate(14deg) scale(1.08); }
+    }
+
+    .vinyl-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 1.5px solid #5C4638;
+      background: #1C1917;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(38, 33, 29, 0.14);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .vinyl-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(38, 33, 29, 0.18);
+    }
+
+    .vinyl-btn:focus-visible {
+      outline: 2px solid #7A1C24;
+      outline-offset: 3px;
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 9999px;
+      animation: vinylSpin 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-indicator {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: rgba(28, 25, 23, 0.22);
+      opacity: 0;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+
+    .vinyl-btn:hover .vinyl-indicator,
+    .vinyl-btn:focus-visible .vinyl-indicator {
+      opacity: 1;
+    }
+
+    .vinyl-indicator-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #FAF3DF;
+      border: 1px solid #C5A059;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7A1C24;
+    }
+
+    .vinyl-icon-pause { display: none; }
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .vinyl-icon-play { display: none; }
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .vinyl-icon-pause { display: block; }
+
+    .vinyl-caption {
+      font-family: &#39;Capriola&#39;, sans-serif;
+      font-size: 10px;
+      line-height: 1.2;
+      color: #6B5344;
+      background: rgba(255, 249, 232, 0.88);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 240ms ease, transform 240ms ease;
+      pointer-events: none;
+    }
+
+    .vinyl-floating-wrap[data-playing=&#34;true&#34;] .vinyl-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.tab-paused .vinyl-disc,
+    body.tab-paused .v-note {
       animation-play-state: paused !important;
     }
 
@@ -1014,6 +1224,216 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       animation-play-state: paused !important;
     }
 
+
+    /* 14. Compact Floating Vintage Vinyl Music Player */
+    .vinyl-floating-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 14px;
+      z-index: 42;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .vinyl-floating-wrap {
+        bottom: 24px;
+        right: 24px;
+      }
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .vinyl-stage {
+        width: 98px;
+        height: 98px;
+      }
+    }
+
+    .vinyl-notes {
+      position: absolute;
+      top: -54px;
+      bottom: 48px;
+      left: -12px;
+      right: -12px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-notes {
+      opacity: 1;
+    }
+
+    .v-note {
+      position: absolute;
+      bottom: 0;
+      color: #7A1C24;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 1px 0 rgba(255, 249, 232, 0.9);
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .v-note-1 {
+      left: 18%;
+      font-size: 18px;
+      animation: vinylNoteRiseA 2.6s ease-out infinite;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .v-note-2 {
+      left: 48%;
+      font-size: 22px;
+      color: #B89242;
+      animation: vinylNoteRiseB 3s ease-out 0.85s infinite;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .v-note-3 {
+      left: 74%;
+      font-size: 16px;
+      color: #5C4638;
+      animation: vinylNoteRiseC 2.4s ease-out 1.6s infinite;
+    }
+
+    @keyframes vinylNoteRiseA {
+      0% { opacity: 0; transform: translate(0, 8px) rotate(-10deg) scale(0.75); }
+      20% { opacity: 0.95; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(-12px, -44px) rotate(12deg) scale(1.1); }
+    }
+
+    @keyframes vinylNoteRiseB {
+      0% { opacity: 0; transform: translate(0, 10px) rotate(8deg) scale(0.75); }
+      22% { opacity: 1; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(8px, -54px) rotate(-12deg) scale(1.15); }
+    }
+
+    @keyframes vinylNoteRiseC {
+      0% { opacity: 0; transform: translate(0, 8px) rotate(-6deg) scale(0.75); }
+      22% { opacity: 0.9; }
+      75% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(12px, -38px) rotate(14deg) scale(1.08); }
+    }
+
+    .vinyl-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 1.5px solid #5C4638;
+      background: #1C1917;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(38, 33, 29, 0.14);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .vinyl-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(38, 33, 29, 0.18);
+    }
+
+    .vinyl-btn:focus-visible {
+      outline: 2px solid #7A1C24;
+      outline-offset: 3px;
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 9999px;
+      animation: vinylSpin 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-indicator {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: rgba(28, 25, 23, 0.22);
+      opacity: 0;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+
+    .vinyl-btn:hover .vinyl-indicator,
+    .vinyl-btn:focus-visible .vinyl-indicator {
+      opacity: 1;
+    }
+
+    .vinyl-indicator-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #FAF3DF;
+      border: 1px solid #C5A059;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7A1C24;
+    }
+
+    .vinyl-icon-pause { display: none; }
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-icon-play { display: none; }
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-icon-pause { display: block; }
+
+    .vinyl-caption {
+      font-family: 'Capriola', sans-serif;
+      font-size: 10px;
+      line-height: 1.2;
+      color: #6B5344;
+      background: rgba(255, 249, 232, 0.88);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 240ms ease, transform 240ms ease;
+      pointer-events: none;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.tab-paused .vinyl-disc,
+    body.tab-paused .v-note {
+      animation-play-state: paused !important;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1028,15 +1448,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Gentle Falling Snow Layer -->
   <div id="snow-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
 
-  <!-- Hand-Drawn Forming Snow Bank Along Bottom Edge -->
-  <div id="snow-bank" aria-hidden="true" class="fixed bottom-0 left-0 right-0 pointer-events-none z-30 overflow-hidden snow-bank-rise">
-    <svg class="w-full h-8 sm:h-10 block" viewBox="0 0 1200 48" preserveAspectRatio="none" fill="none">
-      <path d="M0 48 L0 26 Q90 8 180 24 Q270 36 360 18 Q450 4 540 22 Q630 34 720 16 Q810 4 900 22 Q990 36 1080 18 Q1140 8 1200 24 L1200 48 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-      <circle cx="140" cy="34" r="2.5" fill="#D0EBFF"></circle>
-      <circle cx="420" cy="30" r="3" fill="#D0EBFF"></circle>
-      <circle cx="760" cy="32" r="2.5" fill="#D0EBFF"></circle>
-      <circle cx="1030" cy="34" r="3" fill="#D0EBFF"></circle>
-    </svg>
+
+
+
+  <!-- Compact Floating Vintage Vinyl Music Player -->
+  <div id="vinyl-player" class="vinyl-floating-wrap" data-playing="true">
+    <div class="vinyl-stage">
+      <div class="vinyl-notes" aria-hidden="true">
+        <span class="v-note v-note-1">♪</span>
+        <span class="v-note v-note-2">♫</span>
+        <span class="v-note v-note-3">♪</span>
+      </div>
+      <button id="btn-vinyl-toggle" type="button" class="vinyl-btn" aria-pressed="true" aria-label="Pause Christmas music">
+        <svg class="vinyl-disc" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle cx="50" cy="50" r="48" fill="#1C1917"></circle>
+          <circle cx="50" cy="50" r="43" stroke="#36302B" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="38" stroke="#2B2622" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="33" stroke="#36302B" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="28" stroke="#2B2622" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="23" stroke="#36302B" stroke-width="0.7"></circle>
+          <circle cx="50" cy="50" r="19" fill="#7A1C24"></circle>
+          <circle cx="50" cy="50" r="16" fill="#FAF3DF" stroke="#C5A059" stroke-width="1.4"></circle>
+          <circle cx="50" cy="50" r="12.5" stroke="#C5A059" stroke-width="0.6" stroke-dasharray="2 2"></circle>
+          <path d="M50 39.5 L51.4 43.2 L55.3 43.5 L52.3 45.9 L53.2 49.7 L50 47.6 L46.8 49.7 L47.7 45.9 L44.7 43.5 L48.6 43.2 Z" fill="#C5A059"></path>
+          <circle cx="50" cy="50" r="2.5" fill="#1C1917" stroke="#5C4638" stroke-width="0.7"></circle>
+        </svg>
+        <span class="vinyl-indicator" aria-hidden="true">
+          <span class="vinyl-indicator-badge">
+            <svg class="vinyl-icon-play" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+              <path d="M3.5 2.2 L10 6 L3.5 9.8 Z"></path>
+            </svg>
+            <svg class="vinyl-icon-pause" width="10" height="10" viewBox="0 0 12 12" fill="currentColor">
+              <rect x="3" y="2.5" width="2.2" height="7" rx="0.6"></rect>
+              <rect x="6.8" y="2.5" width="2.2" height="7" rx="0.6"></rect>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+    <span class="vinyl-caption">A little Christmas music</span>
   </div>
 
   <!-- Confetti Burst Layer -->
@@ -1240,8 +1690,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <button id="btn-open-card" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="playful-btn btn-attention w-full sm:w-auto bg-secondary text-on-secondary font-label px-4 sm:px-6 py-3.5 rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] active:shadow-[2px_2px_0px_#26211D] cursor-pointer -rotate-1">
           <span id="btn-open-card-label" data-design-text-token="label-sm" class="text-label-sm">IT&#39;S CHRISTMAS! OPEN YOUR CARD 🎄</span>
         </button>
-      </div>
 
+      </div>
     </section>
 
     <!-- Footer -->
@@ -2097,6 +2547,100 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </article>
   </main>
 
+
+  <!-- Grounded Bottom Snow Formation with Gingerbread Houses, Gingerbread Man & Christmas Trees (No Scrolling) -->
+  <div id="snow-bank" aria-hidden="true" class="relative w-full pointer-events-none z-20 overflow-hidden mt-gutter-sm">
+    <svg class="w-full h-24 sm:h-32 block" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" fill="none">
+      <!-- Back Snow Hill -->
+      <path d="M0 120 L0 86 Q160 60 320 82 Q480 98 640 76 Q820 56 980 82 Q1100 96 1200 78 L1200 120 Z" fill="#D0EBFF" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+
+      <!-- Gingerbread House #1 (Left) -->
+      <g transform="translate(150, 26)">
+        <!-- Chimney & Smoke -->
+        <rect x="44" y="4" width="10" height="16" fill="#C92020" stroke="#26211D" stroke-width="2"></rect>
+        <circle cx="51" cy="-2" r="3.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.2" opacity="0.85"></circle>
+        <!-- House Body -->
+        <rect x="10" y="24" width="52" height="36" rx="2" fill="#B5653B" stroke="#26211D" stroke-width="2.2"></rect>
+        <!-- Roof + White Icing -->
+        <path d="M4 26 L36 4 L68 26 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+        <path d="M4 26 Q12 31 20 26 Q28 31 36 26 Q44 31 52 26 Q60 31 68 26" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path>
+        <!-- Door & Glowing Window -->
+        <path d="M22 60 L22 44 Q28 38 34 44 L34 60 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2"></path>
+        <rect x="42" y="38" width="12" height="12" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+        <line x1="48" y1="38" x2="48" y2="50" stroke="#26211D" stroke-width="1.5"></line>
+        <line x1="42" y1="44" x2="54" y2="44" stroke="#26211D" stroke-width="1.5"></line>
+        <!-- Peppermint Candy on Roof -->
+        <circle cx="36" cy="15" r="4" fill="#FFD6E0" stroke="#26211D" stroke-width="1.5"></circle>
+      </g>
+
+      <!-- Cute Gingerbread Man -->
+      <g transform="translate(242, 46)">
+        <circle cx="16" cy="11" r="7.5" fill="#B5653B" stroke="#26211D" stroke-width="2"></circle>
+        <path d="M8 22 C8 17, 24 17, 24 22 L22 36 L18 36 L16 29 L14 36 L10 36 Z" fill="#B5653B" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M4 22 L10 20 M22 20 L28 22" stroke="#B5653B" stroke-width="4.5" stroke-linecap="round"></path>
+        <path d="M4 22 L10 20 M22 20 L28 22" stroke="#26211D" stroke-width="1.8" stroke-linecap="round"></path>
+        <circle cx="13.5" cy="10" r="1.2" fill="#FFFFFF"></circle>
+        <circle cx="18.5" cy="10" r="1.2" fill="#FFFFFF"></circle>
+        <path d="M13 13.5 Q16 16 19 13.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
+        <circle cx="16" cy="23" r="1.5" fill="#C92020"></circle>
+        <circle cx="16" cy="27.5" r="1.5" fill="#FFD43B"></circle>
+      </g>
+
+      <!-- Small Christmas Tree #1 -->
+      <g transform="translate(302, 26)">
+        <rect x="19" y="48" width="8" height="12" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M23 10 L10 32 L36 31 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M23 24 L5 49 L41 48 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M23 2 L25 7 L30 7.5 L26 10.5 L27 15 L23 12.5 L19 15 L20 10.5 L16 7.5 L21 7 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.4"></path>
+        <circle cx="20" cy="25" r="2.2" fill="#C92020"></circle>
+        <circle cx="28" cy="39" r="2.2" fill="#FFD43B"></circle>
+        <circle cx="16" cy="41" r="2.2" fill="#FFD6E0"></circle>
+      </g>
+
+      <!-- Little Snowman (Center-Left) -->
+      <g transform="translate(520, 44)">
+        <circle cx="16" cy="30" r="11" fill="#FFFFFF" stroke="#26211D" stroke-width="2"></circle>
+        <circle cx="16" cy="14" r="7.5" fill="#FFFFFF" stroke="#26211D" stroke-width="2"></circle>
+        <circle cx="13.5" cy="12" r="1.2" fill="#26211D"></circle>
+        <circle cx="18.5" cy="12" r="1.2" fill="#26211D"></circle>
+        <path d="M16 14 L22 15.5 L16 17 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.2"></path>
+        <path d="M10 20 Q16 23 22 20" stroke="#C92020" stroke-width="3" stroke-linecap="round"></path>
+      </g>
+
+      <!-- Small Christmas Tree #2 (Center-Right) -->
+      <g transform="translate(740, 28)">
+        <rect x="17" y="46" width="8" height="12" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M21 10 L9 31 L33 30 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M21 22 L4 47 L38 46 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M21 2 L23 7 L28 7.5 L24 10.5 L25 15 L21 12.5 L17 15 L18 10.5 L14 7.5 L19 7 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.4"></path>
+        <circle cx="24" cy="24" r="2.2" fill="#FFD43B"></circle>
+        <circle cx="15" cy="39" r="2.2" fill="#C92020"></circle>
+        <circle cx="27" cy="40" r="2.2" fill="#D0EBFF"></circle>
+      </g>
+
+      <!-- Gingerbread Cottage #2 (Right) -->
+      <g transform="translate(815, 32)">
+        <rect x="38" y="4" width="9" height="14" fill="#1B7A34" stroke="#26211D" stroke-width="2"></rect>
+        <rect x="8" y="22" width="46" height="32" rx="2" fill="#B5653B" stroke="#26211D" stroke-width="2.2"></rect>
+        <path d="M2 24 L31 4 L60 24 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+        <path d="M2 24 Q9 29 16 24 Q23 29 31 24 Q38 29 46 24 Q53 29 60 24" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"></path>
+        <rect x="16" y="34" width="11" height="11" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M34 54 L34 39 Q40 34 46 39 L46 54 Z" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></path>
+      </g>
+
+      <!-- Candy Cane in Snow -->
+      <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path>
+      <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#C92020" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"></path>
+
+      <!-- Front Rolling Snow Formation (Anchored at Bottom) -->
+      <path d="M0 120 L0 88 Q90 70 180 86 Q270 98 360 80 Q450 68 540 84 Q630 96 720 80 Q810 68 900 84 Q990 98 1080 82 Q1140 74 1200 86 L1200 120 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+      <circle cx="140" cy="102" r="2.5" fill="#D0EBFF"></circle>
+      <circle cx="420" cy="98" r="3" fill="#D0EBFF"></circle>
+      <circle cx="760" cy="100" r="2.5" fill="#D0EBFF"></circle>
+      <circle cx="1030" cy="102" r="3" fill="#D0EBFF"></circle>
+    </svg>
+  </div>
+
   <script>
     (function () {
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2640,6 +3184,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           });
         }, { threshold: 0.4 });
         endingObs.observe(endingSection);
+      }
+
+      // 14. Compact Floating Vintage Vinyl Music Player
+      var vinylPlayer = document.getElementById('vinyl-player');
+      var btnVinylToggle = document.getElementById('btn-vinyl-toggle');
+      var vinylAudioCtx = null;
+      var vinylTimer = null;
+      var vinylStep = 0;
+      var vinylNotesSeq = [392.00, 440.00, 392.00, 329.63, 523.25, 493.88, 392.00, 329.63];
+
+      function playVinylChime() {
+        try {
+          if (!vinylAudioCtx) {
+            var AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            vinylAudioCtx = new AudioCtx();
+          }
+          if (vinylAudioCtx.state === 'suspended') {
+            vinylAudioCtx.resume();
+          }
+          var osc = vinylAudioCtx.createOscillator();
+          var gain = vinylAudioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = vinylNotesSeq[vinylStep % vinylNotesSeq.length];
+          vinylStep++;
+          gain.gain.setValueAtTime(0.0001, vinylAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.035, vinylAudioCtx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, vinylAudioCtx.currentTime + 0.85);
+          osc.connect(gain);
+          gain.connect(vinylAudioCtx.destination);
+          osc.start();
+          osc.stop(vinylAudioCtx.currentTime + 0.9);
+        } catch (e) {}
+      }
+
+      if (vinylPlayer && btnVinylToggle) {
+        btnVinylToggle.addEventListener('click', function () {
+          var isPlaying = vinylPlayer.getAttribute('data-playing') === 'true';
+          var next = !isPlaying;
+          vinylPlayer.setAttribute('data-playing', next ? 'true' : 'false');
+          btnVinylToggle.setAttribute('aria-pressed', next ? 'true' : 'false');
+          btnVinylToggle.setAttribute('aria-label', next ? 'Pause Christmas music' : 'Play a little Christmas music');
+          if (next) {
+            playVinylChime();
+            vinylTimer = setInterval(playVinylChime, 720);
+          } else if (vinylTimer) {
+            clearInterval(vinylTimer);
+            vinylTimer = null;
+          }
+        });
       }
     })();
   </script>

@@ -1,4 +1,4 @@
-    /* Subtle paper grain & crayon border feel */
+﻿    /* Subtle paper grain & crayon border feel */
     .paper-dots {
       background-image: radial-gradient(#D9CEBC 1px, transparent 1px);
       background-size: 22px 22px;
@@ -447,6 +447,216 @@
     body.tab-paused .santa-fly-active,
     body.tab-paused .snow-bank-rise,
     body.tab-paused .floating-star {
+      animation-play-state: paused !important;
+    }
+
+
+    /* 14. Compact Floating Vintage Vinyl Music Player */
+    .vinyl-floating-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 14px;
+      z-index: 42;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .vinyl-floating-wrap {
+        bottom: 24px;
+        right: 24px;
+      }
+    }
+
+    .vinyl-stage {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .vinyl-stage {
+        width: 98px;
+        height: 98px;
+      }
+    }
+
+    .vinyl-notes {
+      position: absolute;
+      top: -54px;
+      bottom: 48px;
+      left: -12px;
+      right: -12px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 260ms ease;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-notes {
+      opacity: 1;
+    }
+
+    .v-note {
+      position: absolute;
+      bottom: 0;
+      color: #7A1C24;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      line-height: 1;
+      opacity: 0;
+      text-shadow: 0 1px 0 rgba(255, 249, 232, 0.9);
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .v-note-1 {
+      left: 18%;
+      font-size: 18px;
+      animation: vinylNoteRiseA 2.6s ease-out infinite;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .v-note-2 {
+      left: 48%;
+      font-size: 22px;
+      color: #B89242;
+      animation: vinylNoteRiseB 3s ease-out 0.85s infinite;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .v-note-3 {
+      left: 74%;
+      font-size: 16px;
+      color: #5C4638;
+      animation: vinylNoteRiseC 2.4s ease-out 1.6s infinite;
+    }
+
+    @keyframes vinylNoteRiseA {
+      0% { opacity: 0; transform: translate(0, 8px) rotate(-10deg) scale(0.75); }
+      20% { opacity: 0.95; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(-12px, -44px) rotate(12deg) scale(1.1); }
+    }
+
+    @keyframes vinylNoteRiseB {
+      0% { opacity: 0; transform: translate(0, 10px) rotate(8deg) scale(0.75); }
+      22% { opacity: 1; }
+      75% { opacity: 0.75; }
+      100% { opacity: 0; transform: translate(8px, -54px) rotate(-12deg) scale(1.15); }
+    }
+
+    @keyframes vinylNoteRiseC {
+      0% { opacity: 0; transform: translate(0, 8px) rotate(-6deg) scale(0.75); }
+      22% { opacity: 0.9; }
+      75% { opacity: 0.7; }
+      100% { opacity: 0; transform: translate(12px, -38px) rotate(14deg) scale(1.08); }
+    }
+
+    .vinyl-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 1.5px solid #5C4638;
+      background: #1C1917;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(38, 33, 29, 0.14);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .vinyl-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(38, 33, 29, 0.18);
+    }
+
+    .vinyl-btn:focus-visible {
+      outline: 2px solid #7A1C24;
+      outline-offset: 3px;
+    }
+
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 9999px;
+      animation: vinylSpin 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-disc {
+      animation-play-state: running;
+    }
+
+    @keyframes vinylSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-indicator {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: rgba(28, 25, 23, 0.22);
+      opacity: 0;
+      transition: opacity 200ms ease;
+      pointer-events: none;
+    }
+
+    .vinyl-btn:hover .vinyl-indicator,
+    .vinyl-btn:focus-visible .vinyl-indicator {
+      opacity: 1;
+    }
+
+    .vinyl-indicator-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #FAF3DF;
+      border: 1px solid #C5A059;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7A1C24;
+    }
+
+    .vinyl-icon-pause { display: none; }
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-icon-play { display: none; }
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-icon-pause { display: block; }
+
+    .vinyl-caption {
+      font-family: 'Capriola', sans-serif;
+      font-size: 10px;
+      line-height: 1.2;
+      color: #6B5344;
+      background: rgba(255, 249, 232, 0.88);
+      padding: 2px 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 240ms ease, transform 240ms ease;
+      pointer-events: none;
+    }
+
+    .vinyl-floating-wrap[data-playing="true"] .vinyl-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.tab-paused .vinyl-disc,
+    body.tab-paused .v-note {
       animation-play-state: paused !important;
     }
 

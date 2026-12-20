@@ -814,12 +814,75 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
       endingObs.observe(endingSection);
     }
 
+    // 14. Compact Floating Vintage Vinyl Music Player
+    const vinylPlayer = document.getElementById('vinyl-player');
+    const btnVinylToggle = document.getElementById('btn-vinyl-toggle');
+    let vinylAudioCtx: AudioContext | null = null;
+    let vinylTimer: ReturnType<typeof setInterval> | null = null;
+    let vinylStep = 0;
+    const vinylNotesSeq = [392.0, 440.0, 392.0, 329.63, 523.25, 493.88, 392.0, 329.63];
+
+    const playVinylChime = () => {
+      try {
+        if (!vinylAudioCtx) {
+          const AudioCtx =
+            window.AudioContext ||
+            (window as unknown as { webkitAudioContext?: typeof AudioContext })
+              .webkitAudioContext;
+          if (!AudioCtx) return;
+          vinylAudioCtx = new AudioCtx();
+        }
+        if (vinylAudioCtx.state === 'suspended') {
+          void vinylAudioCtx.resume();
+        }
+        const osc = vinylAudioCtx.createOscillator();
+        const gain = vinylAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = vinylNotesSeq[vinylStep % vinylNotesSeq.length];
+        vinylStep++;
+        gain.gain.setValueAtTime(0.0001, vinylAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, vinylAudioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, vinylAudioCtx.currentTime + 0.85);
+        osc.connect(gain);
+        gain.connect(vinylAudioCtx.destination);
+        osc.start();
+        osc.stop(vinylAudioCtx.currentTime + 0.9);
+      } catch {
+        // Ignore audio context errors when autoplay is blocked
+      }
+    };
+
+    const handleVinylToggle = () => {
+      if (!vinylPlayer || !btnVinylToggle) return;
+      const isPlaying = vinylPlayer.getAttribute('data-playing') === 'true';
+      const next = !isPlaying;
+      vinylPlayer.setAttribute('data-playing', next ? 'true' : 'false');
+      btnVinylToggle.setAttribute('aria-pressed', next ? 'true' : 'false');
+      btnVinylToggle.setAttribute(
+        'aria-label',
+        next ? 'Pause Christmas music' : 'Play a little Christmas music'
+      );
+      if (next) {
+        playVinylChime();
+        vinylTimer = setInterval(playVinylChime, 720);
+      } else if (vinylTimer) {
+        clearInterval(vinylTimer);
+        vinylTimer = null;
+      }
+    };
+
+    if (vinylPlayer && btnVinylToggle) {
+      btnVinylToggle.addEventListener('click', handleVinylToggle);
+    }
+
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.removeEventListener('click', handleDocClick);
       document.removeEventListener('keydown', handleKeyDown);
       clearInterval(countdownInterval);
       if (santaTimer) clearTimeout(santaTimer);
+      if (vinylTimer) clearInterval(vinylTimer);
+      if (vinylAudioCtx) void vinylAudioCtx.close().catch(() => {});
       if (endingObs) endingObs.disconnect();
       if (btnOpenCard) btnOpenCard.removeEventListener('click', handleOpenCardClick);
       if (btnDismissEarly) btnDismissEarly.removeEventListener('click', hideEarlyLockModal);
@@ -830,6 +893,7 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
       if (btnRewrapGift) btnRewrapGift.removeEventListener('click', handleRewrapGift);
       if (btnOpenEnvelope) btnOpenEnvelope.removeEventListener('click', handleOpenEnvelope);
       if (btnStar2027) btnStar2027.removeEventListener('click', handleStar2027);
+      if (btnVinylToggle) btnVinylToggle.removeEventListener('click', handleVinylToggle);
       stickerHandlers.forEach(({ el, handler }) => {
         el.removeEventListener('click', handler);
       });
