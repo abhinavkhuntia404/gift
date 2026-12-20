@@ -855,14 +855,53 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
 
     const onVinylEnded = () => setVinylUiState(false);
 
+    // Attempt autoplay on page open; if blocked by browser policy, start on first user gesture
+    let userToggledVinyl = false;
+    let firstGestureHandler: ((e: Event) => void) | null = null;
+
+    const cleanupFirstGesture = () => {
+      if (!firstGestureHandler) return;
+      document.removeEventListener('pointerdown', firstGestureHandler);
+      document.removeEventListener('keydown', firstGestureHandler);
+      firstGestureHandler = null;
+    };
+
+    const tryAutoplayVinyl = async () => {
+      if (!vinylAudio || userToggledVinyl) return;
+      try {
+        await vinylAudio.play();
+        setVinylUiState(true);
+        cleanupFirstGesture();
+      } catch {
+        setVinylUiState(false);
+      }
+    };
+
+    const onVinylBtnClick = async () => {
+      userToggledVinyl = true;
+      cleanupFirstGesture();
+      await handleVinylToggle();
+    };
+
     if (vinylPlayer && btnVinylToggle) {
-      btnVinylToggle.addEventListener('click', handleVinylToggle);
+      btnVinylToggle.addEventListener('click', onVinylBtnClick);
     }
     if (vinylAudio) {
       vinylAudio.addEventListener('ended', onVinylEnded);
+      firstGestureHandler = (e: Event) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest && target.closest('#btn-vinyl-toggle')) return;
+        if (!userToggledVinyl && vinylAudio.paused) {
+          void tryAutoplayVinyl();
+        }
+      };
+      document.addEventListener('pointerdown', firstGestureHandler, { passive: true });
+      document.addEventListener('keydown', firstGestureHandler, { passive: true });
+      void tryAutoplayVinyl();
     }
 
     return () => {
+      cleanupFirstGesture();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.removeEventListener('click', handleDocClick);
       document.removeEventListener('keydown', handleKeyDown);
@@ -882,7 +921,7 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
       if (btnRewrapGift) btnRewrapGift.removeEventListener('click', handleRewrapGift);
       if (btnOpenEnvelope) btnOpenEnvelope.removeEventListener('click', handleOpenEnvelope);
       if (btnStar2027) btnStar2027.removeEventListener('click', handleStar2027);
-      if (btnVinylToggle) btnVinylToggle.removeEventListener('click', handleVinylToggle);
+      if (btnVinylToggle) btnVinylToggle.removeEventListener('click', onVinylBtnClick);
       stickerHandlers.forEach(({ el, handler }) => {
         el.removeEventListener('click', handler);
       });
