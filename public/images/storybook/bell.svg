@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" fill="none" role="img" aria-label="Muted gold Christmas bell">
+  <!-- Ribbon Bow -->
+  <path d="M44 20 C30 8, 16 14, 24 24 C30 28, 38 24, 44 20 Z" fill="#B82924" stroke="#26211D" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M44 20 C58 8, 72 14, 64 24 C58 28, 50 24, 44 20 Z" fill="#B82924" stroke="#26211D" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- Holly Leaves -->
+  <path d="M44 22 C32 22, 22 28, 28 34 Z" fill="#215F38" stroke="#26211D" stroke-width="2"/>
+  <path d="M44 22 C56 22, 66 28, 60 34 Z" fill="#215F38" stroke="#26211D" stroke-width="2"/>
+  <!-- Clapper -->
+  <circle cx="44" cy="72" r="7" fill="#C99733" stroke="#26211D" stroke-width="2.6"/>
+  <!-- Bell Body -->
+  <path d="M44 22 C30 22, 24 34, 22 50 C20 60, 14 66, 14 68 L74 68 C74 66, 68 60, 66 50 C64 34, 58 22, 44 22 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Hand-drawn Highlight -->
+  <path d="M32 34 C30 42, 29 50, 26 58" stroke="#FFF8EA" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <!-- Bow Knot -->
+  <circle cx="44" cy="20" r="5" fill="#B82924" stroke="#26211D" stroke-width="2.2"/>
+</svg>

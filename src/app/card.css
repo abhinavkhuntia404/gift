@@ -1,14 +1,23 @@
-﻿    /* Subtle paper grain & crayon border feel */
+    /* Subtle paper grain & crayon border feel */
     .paper-dots {
-      background-image: radial-gradient(#D9CEBC 1px, transparent 1px);
-      background-size: 22px 22px;
+      background-image: radial-gradient(#D6C9B4 1.1px, transparent 1.1px);
+      background-size: 24px 24px;
+    }
+
+    /* Storybook illustration gentle hover wiggle */
+    .storybook-doodle {
+      transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .storybook-doodle:hover {
+      transform: rotate(-7deg) scale(1.09);
     }
 
     .paper-dots-festive {
       background-image:
-        radial-gradient(#C92020 1.5px, transparent 1.5px),
-        radial-gradient(#1B7A34 1.5px, transparent 1.5px),
-        radial-gradient(#FFD43B 1.5px, transparent 1.5px);
+        radial-gradient(#B82924 1.5px, transparent 1.5px),
+        radial-gradient(#215F38 1.5px, transparent 1.5px),
+        radial-gradient(#E2B34B 1.5px, transparent 1.5px);
       background-size: 48px 48px, 64px 64px, 56px 56px;
       background-position: 0 0, 24px 18px, 12px 34px;
     }

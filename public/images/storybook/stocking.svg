@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 96" fill="none" role="img" aria-label="Knitted Christmas stocking">
+  <!-- Hanging Loop -->
+  <path d="M46 16 C46 6, 56 6, 56 16" stroke="#215F38" stroke-width="3" stroke-linecap="round"/>
+  <!-- Stocking Body -->
+  <path d="M32 22 L62 22 L62 56 C62 68, 56 76, 44 82 C30 89, 16 84, 16 74 C16 64, 28 60, 34 56 L32 22 Z" fill="#B82924" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Heel & Toe Patches -->
+  <path d="M16 74 C16 66, 24 62, 29 60 L30 82 C21 82, 16 78, 16 74 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2"/>
+  <path d="M46 62 C52 60, 58 63, 60 68 C58 73, 52 76, 48 76 C44 74, 43 66, 46 62 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2"/>
+  <!-- Stripes -->
+  <path d="M33 38 L61 38" stroke="#FFF8EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 48 L61 48" stroke="#215F38" stroke-width="4" stroke-linecap="round"/>
+  <!-- Fluffy Ivory Cuff -->
+  <path d="M27 17 C27 14, 67 14, 67 17 L67 28 C67 31, 27 31, 27 28 Z" fill="#FFF8EA" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Little Holly Berry & Leaf -->
+  <path d="M36 22 C30 16, 24 18, 28 24 Z" fill="#215F38" stroke="#26211D" stroke-width="1.8"/>
+  <path d="M38 22 C44 16, 50 18, 46 24 Z" fill="#215F38" stroke="#26211D" stroke-width="1.8"/>
+  <circle cx="37" cy="23" r="3" fill="#B82924" stroke="#26211D" stroke-width="1.5"/>
+</svg>

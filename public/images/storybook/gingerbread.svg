@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 96" fill="none" role="img" aria-label="Cheerful gingerbread friend">
+  <!-- Body, Head, Arms, Legs -->
+  <path d="M44 10 C55 10, 62 18, 62 28 C62 34, 59 39, 54 42 L74 42 C80 42, 82 52, 74 54 L59 54 L63 82 C64 89, 52 91, 50 83 L44 68 L38 83 C36 91, 24 89, 25 82 L29 54 L14 54 C6 52, 8 42, 14 42 L34 42 C29 39, 26 34, 26 28 C26 18, 33 10, 44 10 Z" fill="#B56E3B" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Icing Swirls on Wrists & Ankles -->
+  <path d="M16 43 Q19 48 16 53" stroke="#FFF8EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M72 43 Q69 48 72 53" stroke="#FFF8EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 77 Q32 74 37 78" stroke="#FFF8EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M51 78 Q56 74 62 77" stroke="#FFF8EA" stroke-width="3" stroke-linecap="round"/>
+  <!-- Eyes & Big Smile -->
+  <circle cx="38" cy="26" r="2.6" fill="#FFF8EA" stroke="#26211D" stroke-width="1.4"/>
+  <circle cx="50" cy="26" r="2.6" fill="#FFF8EA" stroke="#26211D" stroke-width="1.4"/>
+  <path d="M37 33 Q44 40 51 33" stroke="#FFF8EA" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Green Bowtie -->
+  <path d="M44 44 L36 39 L36 49 Z" fill="#215F38" stroke="#26211D" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M44 44 L52 39 L52 49 Z" fill="#215F38" stroke="#26211D" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="44" cy="44" r="2.5" fill="#E2B34B" stroke="#26211D" stroke-width="1.4"/>
+  <!-- Gumdrop Buttons -->
+  <circle cx="44" cy="54" r="3.4" fill="#B82924" stroke="#26211D" stroke-width="1.8"/>
+  <circle cx="44" cy="63" r="3.4" fill="#E2B34B" stroke="#26211D" stroke-width="1.8"/>
+</svg>

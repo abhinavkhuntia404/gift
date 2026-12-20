@@ -1,4 +1,4 @@
-﻿export const CARD_MARKUP = `
+export const CARD_MARKUP = `
   <!-- Gentle Falling Snow Layer -->
   <div id="snow-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
 
@@ -6,14 +6,15 @@
 
 
   <!-- Compact Floating Vintage Vinyl Music Player -->
-  <div id="vinyl-player" class="vinyl-floating-wrap" data-playing="true">
+  <div id="vinyl-player" class="vinyl-floating-wrap" data-playing="false">
+    <audio id="vinyl-audio" src="/audio/jingle-bells-soft.wav" loop preload="none"></audio>
     <div class="vinyl-stage">
       <div class="vinyl-notes" aria-hidden="true">
         <span class="v-note v-note-1">♪</span>
         <span class="v-note v-note-2">♫</span>
         <span class="v-note v-note-3">♪</span>
       </div>
-      <button id="btn-vinyl-toggle" type="button" class="vinyl-btn" aria-pressed="true" aria-label="Pause Christmas music">
+      <button id="btn-vinyl-toggle" type="button" class="vinyl-btn" aria-pressed="false" aria-label="Play soft Jingle Bells music">
         <svg class="vinyl-disc" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <circle cx="50" cy="50" r="48" fill="#1C1917"></circle>
           <circle cx="50" cy="50" r="43" stroke="#36302B" stroke-width="0.7"></circle>
@@ -62,28 +63,28 @@
       <!-- Hand-Drawn Wonky Santa + Sleigh + Cartoon Reindeer SVG -->
       <svg class="w-60 sm:w-72 h-20 shrink-0" viewBox="0 0 280 84" fill="none">
         <!-- Trailing Tiny Presents & Snowflakes -->
-        <rect x="6" y="42" width="10" height="10" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2" transform="rotate(-12 11 47)"></rect>
-        <line x1="11" y1="42" x2="11" y2="52" stroke="#C92020" stroke-width="2"></line>
-        <circle cx="24" cy="24" r="3" fill="#D0EBFF" stroke="#26211D" stroke-width="1.5"></circle>
-        <rect x="24" y="54" width="9" height="9" rx="2" fill="#FFD6E0" stroke="#26211D" stroke-width="2" transform="rotate(10 28 58)"></rect>
+        <rect x="6" y="42" width="10" height="10" rx="2" fill="#E2B34B" stroke="#26211D" stroke-width="2" transform="rotate(-12 11 47)"></rect>
+        <line x1="11" y1="42" x2="11" y2="52" stroke="#B82924" stroke-width="2"></line>
+        <circle cx="24" cy="24" r="3" fill="#CEE3F2" stroke="#26211D" stroke-width="1.5"></circle>
+        <rect x="24" y="54" width="9" height="9" rx="2" fill="#F7E3C6" stroke="#26211D" stroke-width="2" transform="rotate(10 28 58)"></rect>
 
         <!-- Sleigh -->
-        <path d="M40 58 Q68 62 96 54 L92 64 Q64 72 34 65 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-        <path d="M42 42 L94 40 L90 56 L46 58 Z" fill="#C92020" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+        <path d="M40 58 Q68 62 96 54 L92 64 Q64 72 34 65 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+        <path d="M42 42 L94 40 L90 56 L46 58 Z" fill="#B82924" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
 
         <!-- Wonky Santa in Sleigh -->
         <circle cx="64" cy="28" r="10" fill="#FFE8D6" stroke="#26211D" stroke-width="2.5"></circle>
         <!-- Santa Beard -->
         <path d="M55 30 Q64 42 73 30" fill="#FFFFFF" stroke="#26211D" stroke-width="2"></path>
         <!-- Santa Hat -->
-        <path d="M54 24 L65 10 L74 23 Z" fill="#C92020" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M54 24 L65 10 L74 23 Z" fill="#B82924" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
         <circle cx="66" cy="9" r="3.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></circle>
         <!-- Eyes -->
         <circle cx="61" cy="26" r="1.4" fill="#26211D"></circle>
         <circle cx="67" cy="26" r="1.4" fill="#26211D"></circle>
         <!-- Waving Santa Arm -->
         <g class="santa-arm-wave">
-          <path d="M54 36 L44 26" stroke="#C92020" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M54 36 L44 26" stroke="#B82924" stroke-width="4.5" stroke-linecap="round"></path>
           <circle cx="43" cy="25" r="3" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></circle>
         </g>
 
@@ -93,7 +94,7 @@
         <!-- Cartoon Reindeer 1 -->
         <ellipse cx="182" cy="48" rx="16" ry="10" fill="#8B5E3C" stroke="#26211D" stroke-width="2.5"></ellipse>
         <circle cx="200" cy="36" r="8" fill="#8B5E3C" stroke="#26211D" stroke-width="2.5"></circle>
-        <circle cx="208" cy="37" r="3.5" fill="#C92020" stroke="#26211D" stroke-width="1.5"></circle>
+        <circle cx="208" cy="37" r="3.5" fill="#B82924" stroke="#26211D" stroke-width="1.5"></circle>
         <circle cx="202" cy="34" r="1.5" fill="#26211D"></circle>
         <path d="M196 28 L192 18 M194 22 L199 20 M202 28 L206 18" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
         <path d="M172 56 L168 68 M192 56 L197 68" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
@@ -101,7 +102,7 @@
         <!-- Cartoon Reindeer 2 -->
         <ellipse cx="238" cy="44" rx="15" ry="9" fill="#A47148" stroke="#26211D" stroke-width="2.5"></ellipse>
         <circle cx="255" cy="33" r="7.5" fill="#A47148" stroke="#26211D" stroke-width="2.5"></circle>
-        <circle cx="262" cy="34" r="3.5" fill="#C92020" stroke="#26211D" stroke-width="1.5"></circle>
+        <circle cx="262" cy="34" r="3.5" fill="#B82924" stroke="#26211D" stroke-width="1.5"></circle>
         <circle cx="256" cy="31" r="1.4" fill="#26211D"></circle>
         <path d="M252 26 L248 16 M256 26 L261 17" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
         <path d="M228 52 L224 64 M246 52 L252 64" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
@@ -114,26 +115,22 @@
        ========================================================= -->
   <main id="screen-invitation" class="min-h-[1024px] w-full max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col items-center justify-between gap-gutter-xl relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Top Margin Doodles (Desktop/Tablet) -->
-    <div class="w-full flex items-center justify-between pointer-events-none" aria-hidden="true">
-      <!-- Crooked Red Star Sticker -->
-      <svg class="w-10 h-10 text-primary sticker-bob enter-star -rotate-12" viewBox="0 0 48 48" fill="currentColor" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round">
-        <path d="M24 4 L29 17 L43 18 L32 27 L36 41 L24 33 L12 41 L16 27 L5 18 L19 17 Z"></path>
-      </svg>
+    <!-- Top Margin Doodles (Storybook Illustrations) -->
+    <div class="w-full flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <img src="/images/storybook/reindeer.svg" alt="Friendly reindeer" class="storybook-doodle w-12 h-12 sm:w-16 sm:h-16 sticker-bob -rotate-6" />
+        <img src="/images/storybook/candycane.svg" alt="Candy cane" class="storybook-doodle w-9 h-12 sm:w-11 sm:h-14 rotate-6" />
+      </div>
 
       <!-- Crayon Scribble Squiggle -->
-      <svg class="w-28 h-8 text-tertiary hidden sm:block enter-star" viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <svg class="w-28 h-8 text-tertiary hidden sm:block enter-star" viewBox="0 0 120 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
         <path d="M5 18 Q 18 4, 30 16 T 55 15 T 80 14 T 112 17"></path>
       </svg>
 
-      <!-- Little Present Doodle -->
-      <svg class="w-11 h-11 rotate-6 enter-star" viewBox="0 0 48 48" fill="none" stroke="#26211D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="8" y="18" width="32" height="24" rx="3" fill="#FFD43B"></rect>
-        <rect x="6" y="13" width="36" height="7" rx="2" fill="#C92020"></rect>
-        <line x1="24" y1="13" x2="24" y2="42" stroke="#C92020" stroke-width="4"></line>
-        <path d="M24 13 C18 6, 12 9, 17 13" fill="#FFD6E0"></path>
-        <path d="M24 13 C30 6, 36 9, 31 13" fill="#FFD6E0"></path>
-      </svg>
+      <div class="flex items-center gap-2">
+        <img src="/images/storybook/stocking.svg" alt="Christmas stocking" class="storybook-doodle w-11 h-12 sm:w-14 sm:h-16 -rotate-6" />
+        <img src="/images/storybook/bell.svg" alt="Jingle bell" class="storybook-doodle w-11 h-11 sm:w-14 sm:h-14 sticker-bob rotate-6" />
+      </div>
     </div>
 
     <!-- Main Invitation Sheet -->
@@ -167,8 +164,8 @@
             <circle cx="32" cy="31" r="11" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5"></circle>
             <circle cx="28" cy="28" r="1.5" fill="#26211D"></circle>
             <circle cx="36" cy="28" r="1.5" fill="#26211D"></circle>
-            <path d="M32 31 L41 33 L32 35 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.5"></path>
-            <path d="M23 40 Q32 45 41 40" stroke="#C92020" stroke-width="3.5" stroke-linecap="round"></path>
+            <path d="M32 31 L41 33 L32 35 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.5"></path>
+            <path d="M23 40 Q32 45 41 40" stroke="#B82924" stroke-width="3.5" stroke-linecap="round"></path>
             <path d="M18 50 L9 43 M46 50 L55 43" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
           </svg>
 
@@ -176,20 +173,20 @@
           <div class="flex flex-col items-center shrink-0 enter-tree">
             <svg class="w-32 h-36 sm:w-36 sm:h-40" viewBox="0 0 140 160" fill="none" aria-label="A goofy hand-drawn Christmas tree">
               <!-- Lopsided Yellow Star -->
-              <path class="enter-star" d="M72 8 L77 20 L90 21 L80 29 L83 41 L71 34 L59 40 L63 28 L53 20 L66 19 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path class="enter-star" d="M72 8 L77 20 L90 21 L80 29 L83 41 L71 34 L59 40 L63 28 L53 20 L66 19 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
               <!-- Crooked Trunk -->
               <path d="M62 122 L60 148 L79 147 L76 121 Z" fill="#7A6F66" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
               <!-- Wobbly Green Tree Layers -->
-              <path d="M71 33 L42 70 L98 67 Z" fill="#1B7A34" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
-              <path d="M69 56 L30 98 L108 93 Z" fill="#1B7A34" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
-              <path d="M68 81 L20 125 L118 121 Z" fill="#1B7A34" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
+              <path d="M71 33 L42 70 L98 67 Z" fill="#215F38" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
+              <path d="M69 56 L30 98 L108 93 Z" fill="#215F38" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
+              <path d="M68 81 L20 125 L118 121 Z" fill="#215F38" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
               <!-- Mismatched Ornaments -->
-              <circle cx="65" cy="58" r="5" fill="#C92020" stroke="#26211D" stroke-width="2"></circle>
-              <circle cx="82" cy="82" r="6" fill="#FFD43B" stroke="#26211D" stroke-width="2"></circle>
-              <circle cx="52" cy="88" r="5" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></circle>
-              <circle cx="44" cy="112" r="6" fill="#D0EBFF" stroke="#26211D" stroke-width="2"></circle>
-              <circle cx="76" cy="110" r="5" fill="#C92020" stroke="#26211D" stroke-width="2"></circle>
-              <circle cx="96" cy="114" r="5" fill="#FFD43B" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="65" cy="58" r="5" fill="#B82924" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="82" cy="82" r="6" fill="#E2B34B" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="52" cy="88" r="5" fill="#F7E3C6" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="44" cy="112" r="6" fill="#CEE3F2" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="76" cy="110" r="5" fill="#B82924" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="96" cy="114" r="5" fill="#E2B34B" stroke="#26211D" stroke-width="2"></circle>
             </svg>
             <span data-design-text-token="label-sm" class="font-headline text-label-sm text-secondary -rotate-2">10/10 art skills</span>
           </div>
@@ -250,9 +247,12 @@
 
     <!-- Footer -->
     <footer class="w-full text-center flex flex-col items-center gap-gutter-xs pb-gutter-md">
-      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
-        Made by Abhinav. Please ignore the questionable artistic skills.
-      </p>
+      <div class="flex items-center justify-center gap-3 mb-1">
+        <img src="/images/storybook/gingerbread.svg" alt="Gingerbread friend" class="storybook-doodle w-12 h-12 sm:w-14 sm:h-14 -rotate-6" />
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface max-w-xs">
+          Made by Abhinav. Please ignore the questionable artistic skills.
+        </p>
+      </div>
     </footer>
   </main>
 
@@ -285,11 +285,11 @@
           <line x1="52" y1="36" x2="58" y2="36" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></line>
           <circle cx="56" cy="37" r="1.5" fill="#26211D"></circle>
           <!-- Carrot Nose -->
-          <path d="M48 40 L61 42 L48 45 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+          <path d="M48 40 L61 42 L48 45 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
           <!-- Unimpressed Flat/Smirk Mouth -->
           <path d="M41 49 Q48 47 55 50" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
           <!-- Scarf -->
-          <path d="M34 55 Q48 61 62 55" stroke="#C92020" stroke-width="6" stroke-linecap="round"></path>
+          <path d="M34 55 Q48 61 62 55" stroke="#B82924" stroke-width="6" stroke-linecap="round"></path>
           <!-- Stick Arms on Hips -->
           <path d="M26 70 L14 76 L24 84" stroke="#26211D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
           <path d="M70 70 L82 76 L72 84" stroke="#26211D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -300,7 +300,7 @@
           <span class="font-display text-headline-md text-tertiary leading-none select-none" aria-hidden="true">?</span>
           <svg class="w-10 h-12" viewBox="0 0 40 48" fill="none" aria-label="Tiny padlock illustration">
             <path d="M12 20 V14 C12 8, 28 8, 28 14 V20" stroke="#26211D" stroke-width="3" stroke-linecap="round"></path>
-            <rect x="8" y="20" width="24" height="20" rx="4" fill="#FFD43B" stroke="#26211D" stroke-width="3"></rect>
+            <rect x="8" y="20" width="24" height="20" rx="4" fill="#E2B34B" stroke="#26211D" stroke-width="3"></rect>
             <circle cx="20" cy="29" r="3" fill="#26211D"></circle>
             <line x1="20" y1="31" x2="20" y2="35" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></line>
           </svg>
@@ -378,7 +378,7 @@
           <div class="flex flex-col items-center gap-1 -rotate-6">
             <svg class="w-12 h-16" viewBox="0 0 48 64" fill="none" aria-label="Hand-drawn candy cane">
               <path d="M16 22 C16 8, 34 8, 34 22 L34 56 C34 59, 26 59, 26 56 L26 22 C26 16, 22 16, 22 22 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-              <path d="M26 28 L34 24 M26 38 L34 34 M26 48 L34 44 M17 16 L24 12" stroke="#C92020" stroke-width="3.5" stroke-linecap="round"></path>
+              <path d="M26 28 L34 24 M26 38 L34 34 M26 48 L34 44 M17 16 L24 12" stroke="#B82924" stroke-width="3.5" stroke-linecap="round"></path>
             </svg>
             <span data-design-text-token="label-sm" class="font-headline text-label-sm text-primary">candy cane!!</span>
           </div>
@@ -386,17 +386,17 @@
           <!-- Christmas Tree with Mismatched Ornaments -->
           <div class="flex flex-col items-center gap-1">
             <svg class="w-28 h-32" viewBox="0 0 120 140" fill="none" aria-label="Christmas tree with mismatched ornaments">
-              <path d="M60 6 L64 16 L75 17 L67 24 L69 34 L60 28 L51 34 L53 24 L45 17 L56 16 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
+              <path d="M60 6 L64 16 L75 17 L67 24 L69 34 L60 28 L51 34 L53 24 L45 17 L56 16 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
               <rect x="52" y="108" width="16" height="22" rx="2" fill="#7A6F66" stroke="#26211D" stroke-width="2.5"></rect>
-              <path d="M60 26 L34 62 L86 60 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-              <path d="M60 48 L24 88 L96 85 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-              <path d="M60 72 L16 112 L104 109 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-              <circle cx="55" cy="50" r="4" fill="#FFD6E0" stroke="#26211D" stroke-width="1.8"></circle>
-              <circle cx="70" cy="70" r="5" fill="#C92020" stroke="#26211D" stroke-width="1.8"></circle>
-              <circle cx="44" cy="76" r="4" fill="#FFD43B" stroke="#26211D" stroke-width="1.8"></circle>
-              <circle cx="38" cy="100" r="5" fill="#D0EBFF" stroke="#26211D" stroke-width="1.8"></circle>
-              <circle cx="66" cy="98" r="5" fill="#FFD43B" stroke="#26211D" stroke-width="1.8"></circle>
-              <circle cx="85" cy="102" r="4" fill="#C92020" stroke="#26211D" stroke-width="1.8"></circle>
+              <path d="M60 26 L34 62 L86 60 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path d="M60 48 L24 88 L96 85 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+              <path d="M60 72 L16 112 L104 109 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+              <circle cx="55" cy="50" r="4" fill="#F7E3C6" stroke="#26211D" stroke-width="1.8"></circle>
+              <circle cx="70" cy="70" r="5" fill="#B82924" stroke="#26211D" stroke-width="1.8"></circle>
+              <circle cx="44" cy="76" r="4" fill="#E2B34B" stroke="#26211D" stroke-width="1.8"></circle>
+              <circle cx="38" cy="100" r="5" fill="#CEE3F2" stroke="#26211D" stroke-width="1.8"></circle>
+              <circle cx="66" cy="98" r="5" fill="#E2B34B" stroke="#26211D" stroke-width="1.8"></circle>
+              <circle cx="85" cy="102" r="4" fill="#B82924" stroke="#26211D" stroke-width="1.8"></circle>
             </svg>
             <span data-design-text-token="label-sm" class="font-headline text-label-sm text-secondary rotate-2">very symmetrical</span>
           </div>
@@ -408,8 +408,8 @@
               <circle cx="32" cy="30" r="13" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5"></circle>
               <circle cx="28" cy="27" r="1.8" fill="#26211D"></circle>
               <circle cx="36" cy="27" r="1.8" fill="#26211D"></circle>
-              <path d="M32 30 L42 32 L32 34 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.5"></path>
-              <path d="M22 40 Q32 45 42 40" stroke="#C92020" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M32 30 L42 32 L32 34 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.5"></path>
+              <path d="M22 40 Q32 45 42 40" stroke="#B82924" stroke-width="4" stroke-linecap="round"></path>
               <path d="M18 48 L8 38 M46 48 L56 38" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
             </svg>
             <span data-design-text-token="label-sm" class="font-headline text-label-sm text-tertiary">mr. frosty</span>
@@ -424,7 +424,7 @@
         <!-- Hidden Clickable Sticker #1 (Tiny Candy Cane Sticker) -->
         <button type="button" class="hidden-sticker absolute -top-4 -left-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] -rotate-12 cursor-pointer hover:scale-110 transition-transform" data-sticker-id="1" data-sticker-msg="Sweet! 🍬" aria-label="Secret candy cane sticker">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#26211D" stroke-width="2" stroke-linecap="round">
-            <path d="M8 9 C8 4, 16 4, 16 9 L16 20" stroke="#C92020" stroke-width="3.5"></path>
+            <path d="M8 9 C8 4, 16 4, 16 9 L16 20" stroke="#B82924" stroke-width="3.5"></path>
           </svg>
         </button>
         <span class="sticker-toast hidden absolute -top-10 left-4 bg-primary text-on-primary font-label text-label-sm px-2.5 py-0.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] z-20"></span>
@@ -432,14 +432,14 @@
         <button id="btn-open-envelope" type="button" class="playful-btn flex flex-col items-center gap-gutter-xs cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary rounded-lg p-gutter-xs" aria-expanded="false" aria-controls="envelope-letter">
           <svg id="envelope-svg" class="w-44 h-28 overflow-visible" viewBox="0 0 240 140" fill="none" aria-hidden="true">
             <!-- Envelope Body -->
-            <rect x="20" y="24" width="200" height="104" rx="8" fill="#FFF9E8" stroke="#26211D" stroke-width="3"></rect>
+            <rect x="20" y="24" width="200" height="104" rx="8" fill="#FFF8EA" stroke="#26211D" stroke-width="3"></rect>
             <!-- Diagonal Fold Lines -->
             <path d="M22 126 L100 72 M218 126 L140 72" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
             <!-- Top Flap -->
-            <path class="envelope-flap" d="M22 26 L120 88 L218 26 Z" fill="#FFD6E0" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
+            <path class="envelope-flap" d="M22 26 L120 88 L218 26 Z" fill="#F7E3C6" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
             <!-- Wax Seal Sticker -->
-            <circle cx="120" cy="82" r="14" fill="#C92020" stroke="#26211D" stroke-width="2.5"></circle>
-            <path d="M120 75 L122 80 L127 80.5 L123 84 L124 89 L120 86.5 L116 89 L117 84 L113 80.5 L118 80 Z" fill="#FFD43B"></path>
+            <circle cx="120" cy="82" r="14" fill="#B82924" stroke="#26211D" stroke-width="2.5"></circle>
+            <path d="M120 75 L122 80 L127 80.5 L123 84 L124 89 L120 86.5 L116 89 L117 84 L113 80.5 L118 80 Z" fill="#E2B34B"></path>
           </svg>
           <span id="envelope-cta" data-design-text-token="label-md" class="font-label text-label-md bg-sunshine text-on-sunshine px-3.5 py-1 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D]">
             SEALED FOR RHIANNON — TAP TO OPEN ✉️
@@ -526,7 +526,7 @@
                   <circle cx="40" cy="12" r="5" fill="#7A6F66" stroke="#26211D" stroke-width="2.5"></circle>
                   <rect x="37" y="16" width="6" height="24" fill="#26211D"></rect>
                   <!-- Violin Body -->
-                  <path d="M40 38 C26 38, 22 50, 28 58 C31 62, 26 67, 22 74 C18 86, 26 98, 40 98 C54 98, 62 86, 58 74 C54 67, 49 62, 52 58 C58 50, 54 38, 40 38 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+                  <path d="M40 38 C26 38, 22 50, 28 58 C31 62, 26 67, 22 74 C18 86, 26 98, 40 98 C54 98, 62 86, 58 74 C54 67, 49 62, 52 58 C58 50, 54 38, 40 38 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
                   <!-- F-Holes & Bridge -->
                   <path d="M31 64 Q29 70 32 76" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
                   <path d="M49 64 Q51 70 48 76" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
@@ -536,7 +536,7 @@
                   <line x1="39" y1="18" x2="39" y2="88" stroke="#7A6F66" stroke-width="1"></line>
                   <line x1="41" y1="18" x2="41" y2="88" stroke="#7A6F66" stroke-width="1"></line>
                   <!-- Bow -->
-                  <line x1="14" y1="84" x2="68" y2="44" stroke="#C92020" stroke-width="2.5" stroke-linecap="round"></line>
+                  <line x1="14" y1="84" x2="68" y2="44" stroke="#B82924" stroke-width="2.5" stroke-linecap="round"></line>
                 </svg>
                 <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-pink-paper -rotate-3">stay in tune!</span>
               </div>
@@ -550,7 +550,7 @@
               <!-- Small Doodle of a Person Waving -->
               <div class="flex items-center gap-gutter-xs">
                 <svg class="w-14 h-16" viewBox="0 0 60 72" fill="none" aria-label="Doodle of a person waving">
-                  <circle cx="30" cy="18" r="10" fill="#FFD43B" stroke="#26211D" stroke-width="2.5"></circle>
+                  <circle cx="30" cy="18" r="10" fill="#E2B34B" stroke="#26211D" stroke-width="2.5"></circle>
                   <circle cx="27" cy="16" r="1.5" fill="#26211D"></circle>
                   <circle cx="33" cy="16" r="1.5" fill="#26211D"></circle>
                   <path d="M26 21 Q30 25 34 21" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
@@ -559,7 +559,7 @@
                   <path d="M30 36 L44 42" stroke="#26211D" stroke-width="3" stroke-linecap="round"></path>
                   <path d="M30 50 L22 66 M30 50 L38 66" stroke="#26211D" stroke-width="3" stroke-linecap="round"></path>
                   <!-- Wave lines -->
-                  <path d="M10 18 Q8 14 12 12" stroke="#C92020" stroke-width="2" stroke-linecap="round"></path>
+                  <path d="M10 18 Q8 14 12 12" stroke="#B82924" stroke-width="2" stroke-linecap="round"></path>
                 </svg>
                 <span data-design-text-token="label-sm" class="font-headline text-label-sm text-on-pink-paper">hi!!</span>
               </div>
@@ -590,7 +590,7 @@
           <div class="bg-pink-paper text-on-pink-paper rounded-md border-2 border-on-surface shadow-[4px_4px_0px_#26211D] p-gutter-md flex flex-col items-center gap-gutter-xs -rotate-2 relative">
             <div aria-hidden="true" class="w-12 h-3 bg-sunshine border border-on-surface -mt-6 mb-1 rotate-2 rounded-sm"></div>
             <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M12 20 H32 V36 C32 40, 12 40, 12 36 Z" fill="#C92020" stroke="#26211D" stroke-width="2.5"></path>
+              <path d="M12 20 H32 V36 C32 40, 12 40, 12 36 Z" fill="#B82924" stroke="#26211D" stroke-width="2.5"></path>
               <path d="M32 23 C38 23, 38 33, 32 33" stroke="#26211D" stroke-width="2.5"></path>
               <path d="M17 14 Q19 9 17 6 M24 14 Q26 9 24 6" stroke="#7A6F66" stroke-width="2" stroke-linecap="round"></path>
             </svg>
@@ -604,7 +604,7 @@
               <circle cx="24" cy="17" r="7" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5"></circle>
               <circle cx="22" cy="15" r="1.2" fill="#26211D"></circle>
               <circle cx="26" cy="15" r="1.2" fill="#26211D"></circle>
-              <path d="M24 17 L30 18.5 L24 20 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.2"></path>
+              <path d="M24 17 L30 18.5 L24 20 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.2"></path>
             </svg>
             <span data-design-text-token="label-sm" class="font-headline text-label-sm">Snowman Squad</span>
           </div>
@@ -613,8 +613,8 @@
             <div aria-hidden="true" class="w-12 h-3 bg-pink-paper border border-on-surface -mt-6 mb-1 rotate-1 rounded-sm"></div>
             <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <path d="M16 34 V14 L34 10 V30" stroke="#26211D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-              <circle cx="13" cy="34" r="4" fill="#C92020" stroke="#26211D" stroke-width="2"></circle>
-              <circle cx="31" cy="30" r="4" fill="#FFD43B" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="13" cy="34" r="4" fill="#B82924" stroke="#26211D" stroke-width="2"></circle>
+              <circle cx="31" cy="30" r="4" fill="#E2B34B" stroke="#26211D" stroke-width="2"></circle>
             </svg>
             <span data-design-text-token="label-sm" class="font-headline text-label-sm">In Tune for 2027</span>
           </div>
@@ -653,16 +653,16 @@
             <circle cx="63" cy="14" r="5" fill="#26211D"></circle>
             <circle cx="48" cy="40" r="16" fill="#26211D"></circle>
             <path d="M30 54 Q48 48 66 54 L74 96 Q48 104 22 96 Z" fill="#26211D"></path>
-            <text x="42" y="76" fill="#FFD43B" font-size="22" font-family="Englebert, cursive" font-weight="bold">?</text>
+            <text x="42" y="76" fill="#E2B34B" font-size="22" font-family="Englebert, cursive" font-weight="bold">?</text>
           </svg>
 
           <!-- Snowman Forming From Snow During Reveal -->
           <div id="reveal-snowman-stage" class="hidden flex-col items-center gap-gutter-xs my-gutter-xs">
             <svg id="reveal-snowman-svg" class="w-28 h-32" viewBox="0 0 96 116" fill="none" aria-label="Snowman forming out of snow">
               <!-- Snow Puffs Swirling -->
-              <circle class="sm-puff-1" cx="20" cy="84" r="10" fill="#D0EBFF" stroke="#26211D" stroke-width="1.8" stroke-dasharray="3 2"></circle>
+              <circle class="sm-puff-1" cx="20" cy="84" r="10" fill="#CEE3F2" stroke="#26211D" stroke-width="1.8" stroke-dasharray="3 2"></circle>
               <circle class="sm-puff-2" cx="78" cy="60" r="9" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8" stroke-dasharray="3 2"></circle>
-              <circle class="sm-puff-3" cx="22" cy="34" r="8" fill="#D0EBFF" stroke="#26211D" stroke-width="1.8" stroke-dasharray="3 2"></circle>
+              <circle class="sm-puff-3" cx="22" cy="34" r="8" fill="#CEE3F2" stroke="#26211D" stroke-width="1.8" stroke-dasharray="3 2"></circle>
 
               <!-- Bottom Snowball -->
               <circle class="sm-base" cx="48" cy="90" r="20" fill="#FFFFFF" stroke="#26211D" stroke-width="2.8"></circle>
@@ -675,9 +675,9 @@
               <g class="sm-face">
                 <circle cx="44" cy="33" r="1.8" fill="#26211D"></circle>
                 <circle cx="52" cy="33" r="1.8" fill="#26211D"></circle>
-                <path d="M48 36 L60 38 L48 40 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M48 36 L60 38 L48 40 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.6" stroke-linejoin="round"></path>
                 <path d="M43 42 Q48 46 53 42" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
-                <path d="M36 47 Q48 53 60 47" stroke="#C92020" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M36 47 Q48 53 60 47" stroke="#B82924" stroke-width="5" stroke-linecap="round"></path>
                 <path d="M33 60 L18 50 M63 60 L78 48" stroke="#26211D" stroke-width="2.8" stroke-linecap="round"></path>
                 <circle cx="48" cy="58" r="2" fill="#26211D"></circle>
                 <circle cx="48" cy="66" r="2" fill="#26211D"></circle>
@@ -685,7 +685,7 @@
 
               <!-- Wonky Santa Hat on Snowman -->
               <g class="sm-hat">
-                <path d="M37 27 L49 11 L59 26 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+                <path d="M37 27 L49 11 L59 26 Z" fill="#B82924" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
                 <circle cx="50" cy="10" r="3.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></circle>
                 <rect x="35" y="25" width="26" height="5" rx="2.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></rect>
               </g>
@@ -703,8 +703,8 @@
           <!-- Mini Sleigh Enters From Left -->
           <div class="sleigh-enter-center flex items-center gap-2 bg-surface px-3 py-1 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D]">
             <svg class="w-10 h-6" viewBox="0 0 60 36" fill="none" aria-hidden="true">
-              <path d="M10 26 Q24 30 40 24 L38 30 Q22 35 8 30 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
-              <path d="M12 16 L38 14 L36 24 L14 25 Z" fill="#C92020" stroke="#26211D" stroke-width="2"></path>
+              <path d="M10 26 Q24 30 40 24 L38 30 Q22 35 8 30 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
+              <path d="M12 16 L38 14 L36 24 L14 25 Z" fill="#B82924" stroke="#26211D" stroke-width="2"></path>
               <circle cx="24" cy="10" r="5" fill="#FFE8D6" stroke="#26211D" stroke-width="1.8"></circle>
               <path d="M40 18 L54 16" stroke="#7A6F66" stroke-width="1.5" stroke-dasharray="3 2"></path>
             </svg>
@@ -726,14 +726,14 @@
                 <circle cx="48" cy="36" r="12" fill="#FFFFFF" stroke="#26211D" stroke-width="2.8"></circle>
                 <circle cx="44" cy="33" r="1.8" fill="#26211D"></circle>
                 <circle cx="52" cy="33" r="1.8" fill="#26211D"></circle>
-                <path d="M48 36 L60 38 L48 40 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.6" stroke-linejoin="round"></path>
+                <path d="M48 36 L60 38 L48 40 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.6" stroke-linejoin="round"></path>
                 <path d="M43 42 Q48 46 53 42" stroke="#26211D" stroke-width="2" stroke-linecap="round"></path>
-                <path d="M36 47 Q48 53 60 47" stroke="#C92020" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M36 47 Q48 53 60 47" stroke="#B82924" stroke-width="5" stroke-linecap="round"></path>
                 <path d="M33 60 L18 50" stroke="#26211D" stroke-width="2.8" stroke-linecap="round"></path>
                 <g class="snowman-wave-arm" style="transform-origin: 63px 60px;">
                   <path d="M63 60 L78 46" stroke="#26211D" stroke-width="2.8" stroke-linecap="round"></path>
                 </g>
-                <path d="M37 27 L49 11 L59 26 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+                <path d="M37 27 L49 11 L59 26 Z" fill="#B82924" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
                 <circle cx="50" cy="10" r="3.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></circle>
                 <rect x="35" y="25" width="26" height="5" rx="2.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"></rect>
               </svg>
@@ -774,11 +774,11 @@
           <div class="wish-box bg-pink-paper text-on-pink-paper rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] p-gutter-md flex flex-col items-center gap-gutter-sm gift-bounce">
             <button type="button" class="wish-trigger playful-btn flex flex-col items-center gap-gutter-xs w-full cursor-pointer" data-wish="1">
               <svg class="w-16 h-16 wish-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <rect x="10" y="26" width="44" height="30" rx="4" fill="#FFD43B" stroke="#26211D" stroke-width="2.5"></rect>
-                <rect class="wish-lid" x="7" y="18" width="50" height="10" rx="3" fill="#C92020" stroke="#26211D" stroke-width="2.5"></rect>
-                <line x1="32" y1="18" x2="32" y2="56" stroke="#C92020" stroke-width="5"></line>
-                <path d="M32 18 C24 8, 16 12, 24 18" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></path>
-                <path d="M32 18 C40 8, 48 12, 40 18" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></path>
+                <rect x="10" y="26" width="44" height="30" rx="4" fill="#E2B34B" stroke="#26211D" stroke-width="2.5"></rect>
+                <rect class="wish-lid" x="7" y="18" width="50" height="10" rx="3" fill="#B82924" stroke="#26211D" stroke-width="2.5"></rect>
+                <line x1="32" y1="18" x2="32" y2="56" stroke="#B82924" stroke-width="5"></line>
+                <path d="M32 18 C24 8, 16 12, 24 18" fill="#F7E3C6" stroke="#26211D" stroke-width="2"></path>
+                <path d="M32 18 C40 8, 48 12, 40 18" fill="#F7E3C6" stroke="#26211D" stroke-width="2"></path>
               </svg>
               <span data-design-text-token="label-md" class="font-label text-label-md">Tap Wish #1</span>
             </button>
@@ -798,11 +798,11 @@
           <div class="wish-box bg-sky-paper text-on-sky-paper rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] p-gutter-md flex flex-col items-center gap-gutter-sm gift-bounce" style="animation-delay: 0.4s;">
             <button type="button" class="wish-trigger playful-btn flex flex-col items-center gap-gutter-xs w-full cursor-pointer" data-wish="2">
               <svg class="w-16 h-16 wish-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <rect x="10" y="26" width="44" height="30" rx="4" fill="#FFD6E0" stroke="#26211D" stroke-width="2.5"></rect>
-                <rect class="wish-lid" x="7" y="18" width="50" height="10" rx="3" fill="#1B7A34" stroke="#26211D" stroke-width="2.5"></rect>
-                <line x1="32" y1="18" x2="32" y2="56" stroke="#1B7A34" stroke-width="5"></line>
-                <path d="M32 18 C24 8, 16 12, 24 18" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
-                <path d="M32 18 C40 8, 48 12, 40 18" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
+                <rect x="10" y="26" width="44" height="30" rx="4" fill="#F7E3C6" stroke="#26211D" stroke-width="2.5"></rect>
+                <rect class="wish-lid" x="7" y="18" width="50" height="10" rx="3" fill="#215F38" stroke="#26211D" stroke-width="2.5"></rect>
+                <line x1="32" y1="18" x2="32" y2="56" stroke="#215F38" stroke-width="5"></line>
+                <path d="M32 18 C24 8, 16 12, 24 18" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
+                <path d="M32 18 C40 8, 48 12, 40 18" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
               </svg>
               <span data-design-text-token="label-md" class="font-label text-label-md">Tap Wish #2</span>
             </button>
@@ -822,11 +822,11 @@
           <div class="wish-box bg-mint-paper text-on-mint-paper rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#26211D] p-gutter-md flex flex-col items-center gap-gutter-sm gift-bounce" style="animation-delay: 0.8s;">
             <button type="button" class="wish-trigger playful-btn flex flex-col items-center gap-gutter-xs w-full cursor-pointer" data-wish="3">
               <svg class="w-16 h-16 wish-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <rect x="10" y="26" width="44" height="30" rx="4" fill="#D0EBFF" stroke="#26211D" stroke-width="2.5"></rect>
-                <rect class="wish-lid" x="7" y="18" width="50" height="10" rx="3" fill="#1565C0" stroke="#26211D" stroke-width="2.5"></rect>
-                <line x1="32" y1="18" x2="32" y2="56" stroke="#1565C0" stroke-width="5"></line>
-                <path d="M32 18 C24 8, 16 12, 24 18" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
-                <path d="M32 18 C40 8, 48 12, 40 18" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
+                <rect x="10" y="26" width="44" height="30" rx="4" fill="#CEE3F2" stroke="#26211D" stroke-width="2.5"></rect>
+                <rect class="wish-lid" x="7" y="18" width="50" height="10" rx="3" fill="#2B5D8A" stroke="#26211D" stroke-width="2.5"></rect>
+                <line x1="32" y1="18" x2="32" y2="56" stroke="#2B5D8A" stroke-width="5"></line>
+                <path d="M32 18 C24 8, 16 12, 24 18" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
+                <path d="M32 18 C40 8, 48 12, 40 18" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
               </svg>
               <span data-design-text-token="label-md" class="font-label text-label-md">Tap Wish #3</span>
             </button>
@@ -854,9 +854,9 @@
 
         <!-- Hidden Clickable Sticker #3 (Tiny Jingle Bell) -->
         <button type="button" class="hidden-sticker absolute -bottom-4 -right-3 bg-sunshine border-2 border-on-surface rounded-full p-1.5 shadow-[2px_2px_0px_#26211D] -rotate-12 cursor-pointer hover:scale-110 transition-transform z-10" data-sticker-id="3" data-sticker-msg="Jingle! 🔔" aria-label="Secret jingle bell sticker">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#FFD43B" stroke="#26211D" stroke-width="2" stroke-linejoin="round">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="#E2B34B" stroke="#26211D" stroke-width="2" stroke-linejoin="round">
             <path d="M12 4 C8 4, 6 8, 6 13 L4 17 H20 L18 13 C18 8, 16 4, 12 4 Z"></path>
-            <circle cx="12" cy="19" r="2" fill="#C92020"></circle>
+            <circle cx="12" cy="19" r="2" fill="#B82924"></circle>
           </svg>
         </button>
         <span class="sticker-toast hidden absolute -bottom-11 right-2 bg-primary text-on-primary font-label text-label-sm px-2.5 py-0.5 rounded-full border-2 border-on-surface shadow-[2px_2px_0px_#26211D] z-20"></span>
@@ -877,43 +877,43 @@
 
               <svg id="main-gift-svg" class="w-56 h-56 sm:w-64 sm:h-64 gift-bounce overflow-visible" viewBox="0 0 240 220" fill="none" aria-hidden="true">
                 <!-- Hand-drawn Stars & Christmas Doodles Around Box -->
-                <path class="star-twinkle" d="M26 52 L30 61 L39 62 L32 68 L34 77 L26 72 L18 77 L20 68 L13 62 L22 61 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
-                <path class="star-twinkle" style="animation-delay: 0.5s;" d="M212 46 L215 54 L223 55 L217 60 L219 68 L212 63 L205 68 L207 60 L201 55 L209 54 Z" fill="#C92020" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
-                <path class="star-twinkle" style="animation-delay: 0.9s;" d="M204 158 L207 165 L214 166 L209 170 L210 177 L204 173 L198 177 L199 170 L194 166 L201 165 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+                <path class="star-twinkle" d="M26 52 L30 61 L39 62 L32 68 L34 77 L26 72 L18 77 L20 68 L13 62 L22 61 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+                <path class="star-twinkle" style="animation-delay: 0.5s;" d="M212 46 L215 54 L223 55 L217 60 L219 68 L212 63 L205 68 L207 60 L201 55 L209 54 Z" fill="#B82924" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+                <path class="star-twinkle" style="animation-delay: 0.9s;" d="M204 158 L207 165 L214 166 L209 170 L210 177 L204 173 L198 177 L199 170 L194 166 L201 165 Z" fill="#215F38" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
                 <!-- Crayon Candy Cane Doodle -->
                 <path d="M24 148 C24 136, 38 136, 38 148 L38 178 C38 181, 31 181, 31 178 L31 148 C31 144, 29 144, 29 148 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
-                <path d="M31 154 L38 150 M31 164 L38 160 M31 174 L38 170" stroke="#C92020" stroke-width="2.8" stroke-linecap="round"></path>
+                <path d="M31 154 L38 150 M31 164 L38 160 M31 174 L38 170" stroke="#B82924" stroke-width="2.8" stroke-linecap="round"></path>
                 <!-- Little Holly Leaf & Berry Doodle -->
-                <circle cx="196" cy="108" r="4" fill="#C92020" stroke="#26211D" stroke-width="1.8"></circle>
-                <circle cx="204" cy="112" r="4" fill="#C92020" stroke="#26211D" stroke-width="1.8"></circle>
-                <path d="M188 118 Q196 128 210 120 Q202 114 188 118 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2"></path>
+                <circle cx="196" cy="108" r="4" fill="#B82924" stroke="#26211D" stroke-width="1.8"></circle>
+                <circle cx="204" cy="112" r="4" fill="#B82924" stroke="#26211D" stroke-width="1.8"></circle>
+                <path d="M188 118 Q196 128 210 120 Q202 114 188 118 Z" fill="#215F38" stroke="#26211D" stroke-width="2"></path>
 
                 <!-- Emerging Mini Book Silhouette (hidden until opening) -->
                 <g class="gift-surprise-pop opacity-0">
-                  <rect x="92" y="48" width="54" height="68" rx="4" fill="#FFF9E8" stroke="#26211D" stroke-width="2.8"></rect>
-                  <rect x="88" y="46" width="52" height="66" rx="4" fill="#1B7A34" stroke="#26211D" stroke-width="2.8"></rect>
+                  <rect x="92" y="48" width="54" height="68" rx="4" fill="#FFF8EA" stroke="#26211D" stroke-width="2.8"></rect>
+                  <rect x="88" y="46" width="52" height="66" rx="4" fill="#215F38" stroke="#26211D" stroke-width="2.8"></rect>
                   <line x1="96" y1="46" x2="96" y2="112" stroke="#26211D" stroke-width="2.2"></line>
-                  <rect x="103" y="60" width="28" height="22" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+                  <rect x="103" y="60" width="28" height="22" rx="2" fill="#E2B34B" stroke="#26211D" stroke-width="2"></rect>
                 </g>
 
                 <!-- Red Construction-Paper Box Body (irregular crayon outline) -->
-                <path d="M52 102 L188 100 L185 192 Q120 196 55 192 Z" fill="#C92020" stroke="#26211D" stroke-width="3.5" stroke-linejoin="round"></path>
+                <path d="M52 102 L188 100 L185 192 Q120 196 55 192 Z" fill="#B82924" stroke="#26211D" stroke-width="3.5" stroke-linejoin="round"></path>
 
                 <!-- Bright Green Vertical & Horizontal Ribbon -->
-                <path class="gift-ribbon-v" d="M108 101 L132 101 L131 193 L109 193 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"></path>
-                <path class="gift-ribbon-h" d="M53 138 L187 136 L186 158 L54 160 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"></path>
+                <path class="gift-ribbon-v" d="M108 101 L132 101 L131 193 L109 193 Z" fill="#215F38" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"></path>
+                <path class="gift-ribbon-h" d="M53 138 L187 136 L186 158 L54 160 Z" fill="#215F38" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"></path>
 
                 <!-- Red Construction-Paper Box Lid -->
                 <g class="gift-lid-group">
-                  <path d="M44 82 L196 80 L194 106 L46 108 Z" fill="#C92020" stroke="#26211D" stroke-width="3.5" stroke-linejoin="round"></path>
-                  <path class="gift-ribbon-v" d="M107 81 L133 81 L133 107 L107 107 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"></path>
+                  <path d="M44 82 L196 80 L194 106 L46 108 Z" fill="#B82924" stroke="#26211D" stroke-width="3.5" stroke-linejoin="round"></path>
+                  <path class="gift-ribbon-v" d="M107 81 L133 81 L133 107 L107 107 Z" fill="#215F38" stroke="#26211D" stroke-width="2.8" stroke-linejoin="round"></path>
                 </g>
 
                 <!-- Sunshine-Yellow Bow on Top -->
                 <g class="gift-bow-group">
-                  <path d="M120 79 C96 52, 70 64, 86 78 C96 84, 112 82, 120 79 Z" fill="#FFD43B" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
-                  <path d="M120 79 C144 52, 170 64, 154 78 C144 84, 128 82, 120 79 Z" fill="#FFD43B" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
-                  <circle cx="120" cy="78" r="9" fill="#FFD43B" stroke="#26211D" stroke-width="3"></circle>
+                  <path d="M120 79 C96 52, 70 64, 86 78 C96 84, 112 82, 120 79 Z" fill="#E2B34B" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
+                  <path d="M120 79 C144 52, 170 64, 154 78 C144 84, 128 82, 120 79 Z" fill="#E2B34B" stroke="#26211D" stroke-width="3" stroke-linejoin="round"></path>
+                  <circle cx="120" cy="78" r="9" fill="#E2B34B" stroke="#26211D" stroke-width="3"></circle>
                 </g>
               </svg>
             </button>
@@ -1018,14 +1018,14 @@
 
           <!-- Very Crooked Christmas Tree -->
           <svg class="w-28 h-32 -rotate-12" viewBox="0 0 120 140" fill="none" aria-label="A very crooked Christmas tree">
-            <path class="star-twinkle" d="M58 10 L62 19 L72 20 L64 26 L66 36 L58 30 L49 36 L52 26 L44 20 L54 19 Z" fill="#FFD43B" stroke="#26211D" stroke-width="2"></path>
+            <path class="star-twinkle" d="M58 10 L62 19 L72 20 L64 26 L66 36 L58 30 L49 36 L52 26 L44 20 L54 19 Z" fill="#E2B34B" stroke="#26211D" stroke-width="2"></path>
             <path d="M54 108 L49 132 L67 134 L69 109 Z" fill="#7A6F66" stroke="#26211D" stroke-width="2.5"></path>
-            <path d="M58 28 L30 66 L88 58 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-            <path d="M58 52 L22 92 L98 84 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-            <path d="M58 76 L14 114 L106 106 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-            <circle cx="52" cy="54" r="4" fill="#C92020" stroke="#26211D" stroke-width="1.5"></circle>
-            <circle cx="72" cy="78" r="5" fill="#FFD43B" stroke="#26211D" stroke-width="1.5"></circle>
-            <circle cx="42" cy="100" r="5" fill="#FFD6E0" stroke="#26211D" stroke-width="1.5"></circle>
+            <path d="M58 28 L30 66 L88 58 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M58 52 L22 92 L98 84 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M58 76 L14 114 L106 106 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+            <circle cx="52" cy="54" r="4" fill="#B82924" stroke="#26211D" stroke-width="1.5"></circle>
+            <circle cx="72" cy="78" r="5" fill="#E2B34B" stroke="#26211D" stroke-width="1.5"></circle>
+            <circle cx="42" cy="100" r="5" fill="#F7E3C6" stroke="#26211D" stroke-width="1.5"></circle>
           </svg>
 
           <!-- Twinkling Star Right -->
@@ -1039,7 +1039,7 @@
             <circle cx="32" cy="32" r="11" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5"></circle>
             <circle cx="28" cy="29" r="1.5" fill="#26211D"></circle>
             <circle cx="36" cy="29" r="1.5" fill="#26211D"></circle>
-            <path d="M32 32 L40 34 L32 36 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.5"></path>
+            <path d="M32 32 L40 34 L32 36 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.5"></path>
             <path d="M22 48 L12 52" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
             <g class="snowman-wave-arm">
               <path d="M42 46 L56 32" stroke="#26211D" stroke-width="2.5" stroke-linecap="round"></path>
@@ -1063,37 +1063,37 @@
         <div class="w-full max-w-lg mt-gutter-sm rounded-lg border-2 border-on-surface shadow-[5px_5px_0px_#26211D] overflow-hidden -rotate-1 bg-on-surface">
           <svg class="w-full h-36 sm:h-44 block" viewBox="0 0 480 160" fill="none" aria-label="Hand-drawn Christmas night scene with snowy hills, cozy cabin, moon and stars">
             <!-- Night Sky Stars & Crescent Moon -->
-            <path class="star-twinkle" d="M54 28 L57 35 L64 36 L59 40 L60 47 L54 43 L48 47 L49 40 L44 36 L51 35 Z" fill="#FFD43B"></path>
-            <circle cx="135" cy="24" r="2.5" fill="#FFF9E8"></circle>
-            <circle cx="220" cy="34" r="2" fill="#FFD43B"></circle>
-            <circle cx="310" cy="20" r="2.5" fill="#FFF9E8"></circle>
-            <path class="star-twinkle" style="animation-delay: 0.7s;" d="M415 36 L418 42 L424 43 L419 47 L420 53 L415 50 L410 53 L411 47 L406 43 L412 42 Z" fill="#FFD43B"></path>
+            <path class="star-twinkle" d="M54 28 L57 35 L64 36 L59 40 L60 47 L54 43 L48 47 L49 40 L44 36 L51 35 Z" fill="#E2B34B"></path>
+            <circle cx="135" cy="24" r="2.5" fill="#FFF8EA"></circle>
+            <circle cx="220" cy="34" r="2" fill="#E2B34B"></circle>
+            <circle cx="310" cy="20" r="2.5" fill="#FFF8EA"></circle>
+            <path class="star-twinkle" style="animation-delay: 0.7s;" d="M415 36 L418 42 L424 43 L419 47 L420 53 L415 50 L410 53 L411 47 L406 43 L412 42 Z" fill="#E2B34B"></path>
             <!-- Crescent Moon -->
-            <path d="M368 22 C354 24, 348 38, 356 49 C362 56, 374 56, 380 48 C370 50, 362 43, 363 34 C364 28, 366 24, 368 22 Z" fill="#FFD43B"></path>
+            <path d="M368 22 C354 24, 348 38, 356 49 C362 56, 374 56, 380 48 C370 50, 362 43, 363 34 C364 28, 366 24, 368 22 Z" fill="#E2B34B"></path>
 
             <!-- Snowy Hills -->
-            <path d="M0 160 L0 115 Q110 88 220 118 Q340 142 480 105 L480 160 Z" fill="#D0EBFF" stroke="#26211D" stroke-width="2.5"></path>
+            <path d="M0 160 L0 115 Q110 88 220 118 Q340 142 480 105 L480 160 Z" fill="#CEE3F2" stroke="#26211D" stroke-width="2.5"></path>
             <path d="M0 160 L0 132 Q150 108 290 134 Q390 148 480 124 L480 160 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5"></path>
 
             <!-- Cozy Cabin with Glowing Windows -->
             <rect x="275" y="92" width="66" height="44" rx="2" fill="#8B5E3C" stroke="#26211D" stroke-width="2.5"></rect>
-            <path d="M266 94 L308 62 L350 94 Z" fill="#C92020" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M266 94 L308 62 L350 94 Z" fill="#B82924" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
             <!-- Chimney & Smoke -->
             <rect x="322" y="66" width="12" height="18" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
-            <circle cx="330" cy="54" r="5" fill="#FFF9E8" opacity="0.7"></circle>
-            <circle cx="336" cy="43" r="6" fill="#FFF9E8" opacity="0.5"></circle>
+            <circle cx="330" cy="54" r="5" fill="#FFF8EA" opacity="0.7"></circle>
+            <circle cx="336" cy="43" r="6" fill="#FFF8EA" opacity="0.5"></circle>
             <!-- Glowing Yellow Window & Door -->
-            <rect x="287" y="106" width="16" height="16" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+            <rect x="287" y="106" width="16" height="16" rx="2" fill="#E2B34B" stroke="#26211D" stroke-width="2"></rect>
             <line x1="295" y1="106" x2="295" y2="122" stroke="#26211D" stroke-width="1.5"></line>
             <line x1="287" y1="114" x2="303" y2="114" stroke="#26211D" stroke-width="1.5"></line>
-            <rect x="313" y="110" width="16" height="26" rx="2" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></rect>
+            <rect x="313" y="110" width="16" height="26" rx="2" fill="#F7E3C6" stroke="#26211D" stroke-width="2"></rect>
 
             <!-- Crooked Pine Tree Left -->
             <rect x="114" y="116" width="10" height="18" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
-            <path d="M119 64 L96 96 L142 94 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-            <path d="M119 84 L88 120 L150 117 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-            <circle cx="114" cy="90" r="3" fill="#FFD43B"></circle>
-            <circle cx="128" cy="108" r="3" fill="#C92020"></circle>
+            <path d="M119 64 L96 96 L142 94 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+            <path d="M119 84 L88 120 L150 117 Z" fill="#215F38" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
+            <circle cx="114" cy="90" r="3" fill="#E2B34B"></circle>
+            <circle cx="128" cy="108" r="3" fill="#B82924"></circle>
           </svg>
         </div>
       </footer>
@@ -1106,25 +1106,25 @@
   <div id="snow-bank" aria-hidden="true" class="relative w-full pointer-events-none z-20 overflow-hidden mt-gutter-sm">
     <svg class="w-full h-24 sm:h-32 block" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" fill="none">
       <!-- Back Snow Hill -->
-      <path d="M0 120 L0 86 Q160 60 320 82 Q480 98 640 76 Q820 56 980 82 Q1100 96 1200 78 L1200 120 Z" fill="#D0EBFF" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M0 120 L0 86 Q160 60 320 82 Q480 98 640 76 Q820 56 980 82 Q1100 96 1200 78 L1200 120 Z" fill="#CEE3F2" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
 
       <!-- Gingerbread House #1 (Left) -->
       <g transform="translate(150, 26)">
         <!-- Chimney & Smoke -->
-        <rect x="44" y="4" width="10" height="16" fill="#C92020" stroke="#26211D" stroke-width="2"></rect>
+        <rect x="44" y="4" width="10" height="16" fill="#B82924" stroke="#26211D" stroke-width="2"></rect>
         <circle cx="51" cy="-2" r="3.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.2" opacity="0.85"></circle>
         <!-- House Body -->
         <rect x="10" y="24" width="52" height="36" rx="2" fill="#B5653B" stroke="#26211D" stroke-width="2.2"></rect>
         <!-- Roof + White Icing -->
-        <path d="M4 26 L36 4 L68 26 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+        <path d="M4 26 L36 4 L68 26 Z" fill="#B82924" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
         <path d="M4 26 Q12 31 20 26 Q28 31 36 26 Q44 31 52 26 Q60 31 68 26" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path>
         <!-- Door & Glowing Window -->
-        <path d="M22 60 L22 44 Q28 38 34 44 L34 60 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2"></path>
-        <rect x="42" y="38" width="12" height="12" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M22 60 L22 44 Q28 38 34 44 L34 60 Z" fill="#215F38" stroke="#26211D" stroke-width="2"></path>
+        <rect x="42" y="38" width="12" height="12" rx="2" fill="#E2B34B" stroke="#26211D" stroke-width="2"></rect>
         <line x1="48" y1="38" x2="48" y2="50" stroke="#26211D" stroke-width="1.5"></line>
         <line x1="42" y1="44" x2="54" y2="44" stroke="#26211D" stroke-width="1.5"></line>
         <!-- Peppermint Candy on Roof -->
-        <circle cx="36" cy="15" r="4" fill="#FFD6E0" stroke="#26211D" stroke-width="1.5"></circle>
+        <circle cx="36" cy="15" r="4" fill="#F7E3C6" stroke="#26211D" stroke-width="1.5"></circle>
       </g>
 
       <!-- Cute Gingerbread Man -->
@@ -1136,19 +1136,19 @@
         <circle cx="13.5" cy="10" r="1.2" fill="#FFFFFF"></circle>
         <circle cx="18.5" cy="10" r="1.2" fill="#FFFFFF"></circle>
         <path d="M13 13.5 Q16 16 19 13.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path>
-        <circle cx="16" cy="23" r="1.5" fill="#C92020"></circle>
-        <circle cx="16" cy="27.5" r="1.5" fill="#FFD43B"></circle>
+        <circle cx="16" cy="23" r="1.5" fill="#B82924"></circle>
+        <circle cx="16" cy="27.5" r="1.5" fill="#E2B34B"></circle>
       </g>
 
       <!-- Small Christmas Tree #1 -->
       <g transform="translate(302, 26)">
         <rect x="19" y="48" width="8" height="12" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
-        <path d="M23 10 L10 32 L36 31 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
-        <path d="M23 24 L5 49 L41 48 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
-        <path d="M23 2 L25 7 L30 7.5 L26 10.5 L27 15 L23 12.5 L19 15 L20 10.5 L16 7.5 L21 7 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.4"></path>
-        <circle cx="20" cy="25" r="2.2" fill="#C92020"></circle>
-        <circle cx="28" cy="39" r="2.2" fill="#FFD43B"></circle>
-        <circle cx="16" cy="41" r="2.2" fill="#FFD6E0"></circle>
+        <path d="M23 10 L10 32 L36 31 Z" fill="#215F38" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M23 24 L5 49 L41 48 Z" fill="#215F38" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M23 2 L25 7 L30 7.5 L26 10.5 L27 15 L23 12.5 L19 15 L20 10.5 L16 7.5 L21 7 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.4"></path>
+        <circle cx="20" cy="25" r="2.2" fill="#B82924"></circle>
+        <circle cx="28" cy="39" r="2.2" fill="#E2B34B"></circle>
+        <circle cx="16" cy="41" r="2.2" fill="#F7E3C6"></circle>
       </g>
 
       <!-- Little Snowman (Center-Left) -->
@@ -1157,41 +1157,41 @@
         <circle cx="16" cy="14" r="7.5" fill="#FFFFFF" stroke="#26211D" stroke-width="2"></circle>
         <circle cx="13.5" cy="12" r="1.2" fill="#26211D"></circle>
         <circle cx="18.5" cy="12" r="1.2" fill="#26211D"></circle>
-        <path d="M16 14 L22 15.5 L16 17 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.2"></path>
-        <path d="M10 20 Q16 23 22 20" stroke="#C92020" stroke-width="3" stroke-linecap="round"></path>
+        <path d="M16 14 L22 15.5 L16 17 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.2"></path>
+        <path d="M10 20 Q16 23 22 20" stroke="#B82924" stroke-width="3" stroke-linecap="round"></path>
       </g>
 
       <!-- Small Christmas Tree #2 (Center-Right) -->
       <g transform="translate(740, 28)">
         <rect x="17" y="46" width="8" height="12" fill="#7A6F66" stroke="#26211D" stroke-width="2"></rect>
-        <path d="M21 10 L9 31 L33 30 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
-        <path d="M21 22 L4 47 L38 46 Z" fill="#1B7A34" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
-        <path d="M21 2 L23 7 L28 7.5 L24 10.5 L25 15 L21 12.5 L17 15 L18 10.5 L14 7.5 L19 7 Z" fill="#FFD43B" stroke="#26211D" stroke-width="1.4"></path>
-        <circle cx="24" cy="24" r="2.2" fill="#FFD43B"></circle>
-        <circle cx="15" cy="39" r="2.2" fill="#C92020"></circle>
-        <circle cx="27" cy="40" r="2.2" fill="#D0EBFF"></circle>
+        <path d="M21 10 L9 31 L33 30 Z" fill="#215F38" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M21 22 L4 47 L38 46 Z" fill="#215F38" stroke="#26211D" stroke-width="2" stroke-linejoin="round"></path>
+        <path d="M21 2 L23 7 L28 7.5 L24 10.5 L25 15 L21 12.5 L17 15 L18 10.5 L14 7.5 L19 7 Z" fill="#E2B34B" stroke="#26211D" stroke-width="1.4"></path>
+        <circle cx="24" cy="24" r="2.2" fill="#E2B34B"></circle>
+        <circle cx="15" cy="39" r="2.2" fill="#B82924"></circle>
+        <circle cx="27" cy="40" r="2.2" fill="#CEE3F2"></circle>
       </g>
 
       <!-- Gingerbread Cottage #2 (Right) -->
       <g transform="translate(815, 32)">
-        <rect x="38" y="4" width="9" height="14" fill="#1B7A34" stroke="#26211D" stroke-width="2"></rect>
+        <rect x="38" y="4" width="9" height="14" fill="#215F38" stroke="#26211D" stroke-width="2"></rect>
         <rect x="8" y="22" width="46" height="32" rx="2" fill="#B5653B" stroke="#26211D" stroke-width="2.2"></rect>
-        <path d="M2 24 L31 4 L60 24 Z" fill="#C92020" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
+        <path d="M2 24 L31 4 L60 24 Z" fill="#B82924" stroke="#26211D" stroke-width="2.2" stroke-linejoin="round"></path>
         <path d="M2 24 Q9 29 16 24 Q23 29 31 24 Q38 29 46 24 Q53 29 60 24" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"></path>
-        <rect x="16" y="34" width="11" height="11" rx="2" fill="#FFD43B" stroke="#26211D" stroke-width="2"></rect>
-        <path d="M34 54 L34 39 Q40 34 46 39 L46 54 Z" fill="#FFD6E0" stroke="#26211D" stroke-width="2"></path>
+        <rect x="16" y="34" width="11" height="11" rx="2" fill="#E2B34B" stroke="#26211D" stroke-width="2"></rect>
+        <path d="M34 54 L34 39 Q40 34 46 39 L46 54 Z" fill="#F7E3C6" stroke="#26211D" stroke-width="2"></path>
       </g>
 
       <!-- Candy Cane in Snow -->
       <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"></path>
-      <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#C92020" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"></path>
+      <path d="M902 72 C902 64, 912 64, 912 72 L912 88" stroke="#B82924" stroke-width="2.5" stroke-dasharray="3 3" stroke-linecap="round"></path>
 
       <!-- Front Rolling Snow Formation (Anchored at Bottom) -->
       <path d="M0 120 L0 88 Q90 70 180 86 Q270 98 360 80 Q450 68 540 84 Q630 96 720 80 Q810 68 900 84 Q990 98 1080 82 Q1140 74 1200 86 L1200 120 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="2.5" stroke-linejoin="round"></path>
-      <circle cx="140" cy="102" r="2.5" fill="#D0EBFF"></circle>
-      <circle cx="420" cy="98" r="3" fill="#D0EBFF"></circle>
-      <circle cx="760" cy="100" r="2.5" fill="#D0EBFF"></circle>
-      <circle cx="1030" cy="102" r="3" fill="#D0EBFF"></circle>
+      <circle cx="140" cy="102" r="2.5" fill="#CEE3F2"></circle>
+      <circle cx="420" cy="98" r="3" fill="#CEE3F2"></circle>
+      <circle cx="760" cy="100" r="2.5" fill="#CEE3F2"></circle>
+      <circle cx="1030" cy="102" r="3" fill="#CEE3F2"></circle>
     </svg>
   </div>
 `;
