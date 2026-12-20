@@ -7,7 +7,7 @@ export const CARD_MARKUP = `
 
   <!-- Compact Floating Vintage Vinyl Music Player -->
   <div id="vinyl-player" class="vinyl-floating-wrap" data-playing="false">
-    <audio id="vinyl-audio" src="/audio/jingle-bells-soft.wav" loop preload="none"></audio>
+    <audio id="vinyl-audio" src="/audio/jingle-bells-soft.mp3" loop preload="auto" autoplay></audio>
     <div class="vinyl-stage">
       <div class="vinyl-notes" aria-hidden="true">
         <span class="v-note v-note-1">♪</span>

@@ -862,6 +862,8 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
     const cleanupFirstGesture = () => {
       if (!firstGestureHandler) return;
       document.removeEventListener('pointerdown', firstGestureHandler);
+      document.removeEventListener('touchstart', firstGestureHandler);
+      document.removeEventListener('click', firstGestureHandler);
       document.removeEventListener('keydown', firstGestureHandler);
       firstGestureHandler = null;
     };
@@ -896,6 +898,8 @@ export default function ChristmasCardBehavior({ initialUnlockStatus }: Props) {
         }
       };
       document.addEventListener('pointerdown', firstGestureHandler, { passive: true });
+      document.addEventListener('touchstart', firstGestureHandler, { passive: true });
+      document.addEventListener('click', firstGestureHandler, { passive: true });
       document.addEventListener('keydown', firstGestureHandler, { passive: true });
       void tryAutoplayVinyl();
     }
