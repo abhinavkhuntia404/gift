@@ -922,7 +922,7 @@
             <div class="bg-surface text-on-surface rounded-md border-2 border-on-surface shadow-[4px_4px_0px_#26211D] p-gutter-sm px-gutter-md rotate-3 text-left max-w-[220px] relative">
               <div aria-hidden="true" class="w-3 h-3 rounded-full bg-pink-paper border-2 border-on-surface mb-1"></div>
               <p data-design-text-token="label-sm" class="font-headline text-label-sm text-primary leading-snug">
-                A LITTLE SOMETHING FOR YOUR BOOKSHELF.
+                A SMALL SURPRISE, PICKED JUST FOR YOU. ✨
               </p>
             </div>
           </div>
